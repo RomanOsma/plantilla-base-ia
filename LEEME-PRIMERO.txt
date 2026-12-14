@@ -142,10 +142,10 @@ Para el editor y las herramientas:
   de Claude Code).
 - .vscode/mcp.json — servidores MCP para el panel MCP de
   VS Code (ojo: ahí la clave es "servers", no "mcpServers").
-- .mcp.json — el mismo ejemplo de servidor MCP de Google
-  Cloud para Claude Code, con la forma Windows (cmd /c npx)
-  que ya funciona en esta máquina. Si un proyecto no lo
-  necesita, se borra el bloque y ya está.
+- .mcp.json — los MCP declarados para Claude Code
+  (google-cloud y chrome-devtools en local con la forma
+  Windows cmd /c npx, y context7 remoto). Si un proyecto
+  no lo necesita, se borra el bloque y ya está.
 - opencode.json — ejemplo mínimo comentado para OpenCode.
   Tus claves de proveedores NO van aquí: se conectan UNA vez
   a nivel global con "opencode auth login" (OpenRouter,
@@ -210,12 +210,31 @@ Para el editor y las herramientas:
     (qué y por qué), plan.md (cómo) y tasks.md (pasitos con
     test primero). La carpeta 000-plantilla es el molde:
     cópiala, renómbrala (001, 002...) y rellénala.
-  En opencode.json ya vienen declarados y activos los MCP
-  del curso: Chrome DevTools y Google Cloud en local, y
-  Context7, GitHub, Figma y Supabase como remotos. Figma y
-  Supabase pueden pedir conectarse la primera vez con
-  /mcps; GitHub usa tu token por variable de entorno, nunca
-  escrita en el archivo.
+  MCP por editor (declarado = está en su config; solo doc.
+  = se explica aquí pero no se declara en ese editor).
+  OpenCode es el único editor donde los seis vienen
+  declarados; los locales usan la forma Windows cmd /c npx:
+
+    MCP             OpenCode  Claude    VS Code
+    google-cloud    declarado declarado declarado
+    chrome-devtools declarado declarado declarado
+    context7        declarado declarado declarado
+    github          declarado solo doc. solo doc.
+    figma           declarado solo doc. solo doc.
+    supabase        declarado solo doc. solo doc.
+
+  Solo documentados fuera de OpenCode, y por qué: github,
+  porque exige el token personal de cada persona en el
+  entorno de ese editor y dejarlo declarado sin valor lo
+  dejaría en rojo en cada sesión que no lo tenga; y figma
+  y supabase, porque piden una conexión OAuth interactiva
+  propia de cada editor, no portable como credencial
+  declarativa de plantilla (en OpenCode se conectan la
+  primera vez con /mcps). Mínimo para seguir el manual:
+  google-cloud en Claude Code y también google-cloud en
+  VS Code, declarados en ambos; en OpenCode no hace falta
+  ninguno de los MCP para empezar (modelo gratis sin
+  clave).
   Si quieres entender qué es MCP con calma, la introducción
   oficial (en inglés) está en
   https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro
@@ -302,8 +321,10 @@ Para las claves de cada proyecto:
 - Claude Code + MCP en Windows: lanzar "npx" directo falla
   con "spawn EINVAL". Por eso .mcp.json usa la forma
   verificada: command "cmd" + args "/c", "npx", ...
-- VS Code + MCP: si "npx no se reconoce", cambia el comando
-  a "npx.cmd" en .vscode/mcp.json y reinicia el editor.
+- VS Code + MCP en Windows: lanzar "npx" directo falla igual
+  que en Claude Code. Por eso .vscode/mcp.json usa la forma
+  "cmd /c npx" (command "cmd" + args "/c", "npx", ...), no
+  la directa: si tocas esa config, reinicia el editor.
 - gcloud puede fallar con "Python was not found" desde
   Git Bash: el "python" del PATH es el stub de la Microsoft
   Store y tapa al Python real. Arreglo: quitar el alias en
