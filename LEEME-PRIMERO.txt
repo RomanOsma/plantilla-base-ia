@@ -1,0 +1,335 @@
+============================================================
+ PLANTILLA BASE PARA PROYECTOS NUEVOS (herramientas de IA)
+============================================================
+Esto es una carpeta "maestra". NO trabajes dentro de ella:
+es solo para copiarla cada vez que empieces un proyecto nuevo.
+
+Este archivo es el manual completo: si vuelves dentro de un
+mes sin acordarte de nada, lee esto entero (5 minutos) y lo
+tendrás todo de nuevo en la cabeza.
+
+------------------------------------------------------------
+1) LA IDEA CLAVE: DOS NIVELES DE CONFIGURACIÓN
+------------------------------------------------------------
+Imagina que configurar cada herramienta es como vestirse:
+hay cosas que llevas puestas siempre (tu ropa) y cosas propias
+de cada destino (la ropa de esquí no sirve para la playa).
+Aquí pasa igual:
+
+A) NIVEL GLOBAL (tu carpeta de usuario) — UNA sola vez,
+   vale para TODOS los proyectos. No va dentro de las
+   carpetas de proyecto y no se toca al empezar uno nuevo:
+   - Tu clave de OpenRouter y el modelo de Claude Code viven
+     en C:\Users\<tu-usuario>\.claude\settings.json.
+   - Tus gustos personales (español, explicar antes de hacer,
+     sin atribuciones en git...) también son globales.
+   - "opencode auth login" guarda tus proveedores una vez.
+   - "gcloud auth login" (tu sesión de Google Cloud) también
+     es una sola vez por máquina.
+   - Programas instalados: VS Code, Node.js, gcloud CLI...
+
+B) NIVEL PROYECTO (dentro de la carpeta del proyecto) —
+   viaja con el repo y se comparte en GitHub:
+   - Instrucciones de ese proyecto (CLAUDE.md / AGENTS.md).
+   - Servidores MCP de ese proyecto (.mcp.json, .vscode/...).
+   - Ajustes del editor para ese proyecto (.vscode/...).
+   - CLAVES de la aplicación en .env.local (la clave de
+     Gemini de ESTA app, su base de datos, su token...).
+     Cada proyecto tiene las suyas: por eso existen los
+     scripts de "pedir clave". No es "reconfigurar la IA",
+     son las credenciales de cada aplicación.
+   - .env.local está en .gitignore: NUNCA sube a GitHub.
+
+Dónde guarda la configuración cada herramienta:
+
+  Claude Code   Global: ~/.claude/settings.json
+                       ~/.claude/CLAUDE.md
+                Proyecto: CLAUDE.md, .claude/settings.json,
+                       .mcp.json (en la raíz del repo)
+  VS Code       Global: ajustes de usuario (desde la app)
+   (el editor)  Proyecto: .vscode/settings.json,
+                       .vscode/mcp.json,
+                       .vscode/extensions.json
+  Antigravity   Global: su mcp_config.json de usuario y los
+                       ajustes de modelos dentro de la app
+                Workspace: sus reglas/instrucciones
+  OpenCode      Global: ~/.config/opencode/opencode.json
+                       (+ "opencode auth login")
+                Proyecto: opencode.json, AGENTS.md,
+                       carpeta .opencode/
+
+Detalle útil: los servidores MCP se pueden registrar a nivel
+global (una vez para siempre) o por proyecto. Por proyecto
+viajan con el repo (bien para compartir), pero si usas el
+mismo servidor en todos tus proyectos, regístralo una vez
+a nivel global y olvídate en los proyectos nuevos.
+
+------------------------------------------------------------
+2) LO QUE YA ESTÁ HECHO UNA VEZ Y NO HAY QUE REPETIR
+------------------------------------------------------------
+Si cambias de PC, esto es lo único que hay que rehacer:
+[ ] Instalar VS Code, Node.js (>=18) y Git.
+[ ] Instalar la extensión Claude Code en VS Code.
+[ ] Configurar Claude Code con tu clave de OpenRouter
+    (queda en ~/.claude/settings.json, nivel global).
+[ ] gcloud auth login (si trabajas con Google Cloud).
+[ ] (Opcional) opencode auth login si usas OpenCode.
+[ ] (Opcional) Antigravity ya trae su propio acceso.
+En el día a día, nada de esto se toca por proyecto.
+
+------------------------------------------------------------
+3) CÓMO USAR ESTA PLANTILLA (ritual de 3 minutos)
+------------------------------------------------------------
+1) Copia esta carpeta entera a D:\proyectos\
+   (clic derecho > Copiar, luego Pegar) y renómbrala con el
+   nombre de tu proyecto, p. ej. "mi-proyecto".
+2) Abre la carpeta copiada en VS Code.
+3) Rellena CLAUDE.md y AGENTS.md: título y 2-4 líneas sobre
+   de qué va el proyecto. (Ya traen tus reglas: español,
+   explicar antes de hacer, confirmar antes de cambiar...)
+4) Crea las claves de TU proyecto:
+   - Copia .env.example como .env.local y rellena los valores, o
+   - Usa el script genérico:
+       .\scripts\pedir-clave.ps1
+       .\scripts\pedir-clave.ps1 -Nombre GEMINI_API_KEY -Extra 'GEMINI_MODEL=gemini-3.8-flash'
+   Después reinicia el servidor de desarrollo (Ctrl+C y arrancar
+   de nuevo) para que lea el .env.local actualizado.
+5) (Opcional) git init y primer commit, para empezar con
+   historial desde el día 1.
+
+------------------------------------------------------------
+4) QUÉ HACE CADA ARCHIVO DE ESTA PLANTILLA
+------------------------------------------------------------
+Para que la IA sepa cómo trabajas:
+- CLAUDE.md y AGENTS.md — tus reglas (español, explicar antes
+  de hacer, secretos solo en .env.local, commits sin
+  atribuciones) con huecos para rellenar de qué va cada
+  proyecto. Claude Code lee CLAUDE.md; OpenCode y otros
+  agentes leen AGENTS.md. Mismo contenido: si cambias una
+  regla, cámbiala en los dos.
+- .claude/settings.json — permisos básicos de ejemplo
+  (bloquea rm -rf y git push --force). Tu ajuste personal
+  iría en .claude/settings.local.json, que crea Claude Code
+  y el .gitignore mantiene fuera de git.
+
+Para el editor y las herramientas:
+- .vscode/settings.json — ajustes del editor para este
+  proyecto (salto de línea, PowerShell como terminal...).
+- .vscode/extensions.json — extensiones recomendadas: al
+  abrir el proyecto, VS Code sugiere instalarlas (trae la
+  de Claude Code).
+- .vscode/mcp.json — servidores MCP para el panel MCP de
+  VS Code (ojo: ahí la clave es "servers", no "mcpServers").
+- .mcp.json — el mismo ejemplo de servidor MCP de Google
+  Cloud para Claude Code, con la forma Windows (cmd /c npx)
+  que ya funciona en esta máquina. Si un proyecto no lo
+  necesita, se borra el bloque y ya está.
+- opencode.json — ejemplo mínimo comentado para OpenCode.
+  Tus claves de proveedores NO van aquí: se conectan UNA vez
+  a nivel global con "opencode auth login" (OpenRouter,
+  Google...) y luego están disponibles en TODOS tus
+  proyectos, igual que los modelos gratuitos de OpenCode
+  (que no necesitan clave). En este archivo solo se elige,
+  si quieres, el modelo por defecto de ESTE proyecto: la
+  plantilla trae ACTIVO el gratis de OpenCode
+  (opencode/big-pickle), para empezar sin claves ni gastar,
+  y OpenRouter / Google AI Studio comentados para
+  descomentar si conectas tu clave. Si borras la linea del
+  modelo, manda el global de tu config de usuario.
+  Y dentro de cualquier sesión de OpenCode cambias de
+  modelo al instante escribiendo /models, sin tocar
+  archivos: así saltas de un proveedor a otro cuando uno
+  se agote (límite diario o saldo).
+  El harness de OpenCode que trae esta plantilla (copiado
+  del curso de MoureDev, listo para cualquier proyecto):
+  - .opencode/agents/ — tu equipo multiagente: coordinator
+    (con él hablas; reparte el trabajo), planner (spec y
+    plan), implementer (programa) y reviewer (revisa). Cada
+    uno ve solo el contexto que le pases: sé generoso al
+    delegar, explícale todo en cada llamada.
+  - .opencode/commands/ — comandos propios: /feature (idea
+    pequeña, modo plan) y la familia /sdd-* (spec, clarify,
+    plan, tasks, implement, validate, status...): el flujo
+    completo de trabajo guiado.
+  - .agents/skills/ — habilidades que OpenCode carga cuando
+    la tarea encaja: sdd (el flujo), local-dates (fechas sin
+    errores de zona horaria) y un starter pack de terceros
+    (frontend-design, find-skills, web-design-guidelines,
+    grill-me, systematic-debugging). skills-lock.json apunta
+    de dónde salió cada una.
+  - docs/constitution.md — tus principios de calidad (los 6
+    del curso): léela antes de cada spec; manda sobre el
+    resto. Adáptala a tu manera de trabajar.
+  - MEMORY.md — memoria del proyecto entre sesiones, con la
+    estructura ya puesta (estado, decisiones, errores a
+    evitar, próximos pasos). Léela al empezar; actualízala
+    al terminar cada tarea: así la IA recuerda dónde ibas.
+  - specs/ — el flujo SDD explicado en su README: cada
+    funcionalidad en su carpeta NNN-nombre/ con spec.md
+    (qué y por qué), plan.md (cómo) y tasks.md (pasitos con
+    test primero). La carpeta 000-plantilla es el molde:
+    cópiala, renómbrala (001, 002...) y rellénala.
+  En opencode.json ya vienen declarados los MCP del curso:
+  Chrome DevTools activo (para probar la web en un navegador
+  real) y ejemplos comentados de Context7, GitHub, Figma y
+  Supabase (algunos piden conectarse la primera vez con
+  /mcps; GitHub usa tu token por variable de entorno, nunca
+  escrita en el archivo).
+
+Para las claves de cada proyecto:
+- .env.example — la lista de claves a rellenar (sin claves
+  reales, como debe ser). Se copia como .env.local.
+- .gitignore — protege .env.local y la configuración
+  personal para que nunca suban a GitHub.
+- scripts/pedir-clave.ps1 — versión genérica del script de
+  Santa: pide la clave oculta y la guarda en .env.local sin
+  borrar el resto. Ejemplo:
+    .\scripts\pedir-clave.ps1 -Nombre GEMINI_API_KEY -Extra 'GEMINI_MODEL=gemini-3.8-flash'
+  No valida la clave (cada API es distinta); para validar
+  usa el script propio de la app si existe.
+- LEEME-PRIMERO.txt — este manual.
+
+------------------------------------------------------------
+5) REGLAS DE ORO (secretos y orden)
+------------------------------------------------------------
+- Claves SOLO en .env.local (o en Secret Manager si
+  despliegas en la nube). Nunca en el código, nunca en
+  archivos del repo, nunca pegadas en el chat.
+- Lo que sea IGUAL en todos tus proyectos (tus gustos, tu
+  clave de OpenRouter) va a nivel global, no en esta
+  plantilla.
+- Lo propio de cada proyecto (sus claves, su base de datos,
+  su nube) va en .env.local y en las variables del despliegue.
+- Los scripts .ps1 se ejecutan con:
+    powershell -ExecutionPolicy Bypass -File .\scripts\<nombre>.ps1
+
+------------------------------------------------------------
+6) SI VUELVES EN UN MES Y NO TE ACUERDAS DE NADA (TL;DR)
+------------------------------------------------------------
+1. Lee este archivo entero (ya lo estás haciendo).
+2. Lo que tienes YA configurado para siempre a nivel global:
+   tu clave de OpenRouter en Claude Code, tu sesión de
+   gcloud, tus programas instalados. No lo toques.
+3. Para un proyecto nuevo: copia esta carpeta, renómbrala,
+   rellena CLAUDE.md/AGENTS.md y crea su .env.local.
+4. Para retomar UN proyecto que ya tenías:
+   - Abre su carpeta en VS Code.
+   - Lee su CLAUDE.md: ahí dejaste escrito de qué va.
+   - Si falta algo: npm install (solo la primera vez o si
+     falta node_modules) y arranca con el comando que
+     apuntaste en "Comandos útiles" (p. ej. npm run dev).
+   - Si Santa (u otra IA) dice que no hay clave: revisa que
+     exista .env.local y reinicia el servidor.
+5. Si algo falla, busca en la sección 7 antes de tocar nada.
+
+------------------------------------------------------------
+7) NOTAS DE WINDOWS (incidencias ya conocidas)
+------------------------------------------------------------
+- Claude Code + MCP en Windows: lanzar "npx" directo falla
+  con "spawn EINVAL". Por eso .mcp.json usa la forma
+  verificada: command "cmd" + args "/c", "npx", ...
+- VS Code + MCP: si "npx no se reconoce", cambia el comando
+  a "npx.cmd" en .vscode/mcp.json y reinicia el editor.
+- gcloud puede fallar con "Python was not found" desde
+  Git Bash: el "python" del PATH es el stub de la Microsoft
+  Store y tapa al Python real. Arreglo: quitar el alias en
+  Configuración > Aplicaciones > Alias de ejecución de
+  aplicaciones, o usar PowerShell (gcloud.ps1 del SDK).
+- Servidor MCP en rojo en el editor: suele ser JSON
+  inválido (coma de más) o que el editor no hereda el PATH:
+  abre el editor desde una terminal donde "node -v" y
+  "gcloud --version" funcionen.
+- "npm no se reconoce": falta Node.js o la terminal es
+  antigua: instala Node LTS y abre una terminal NUEVA.
+
+------------------------------------------------------------
+8) PARA PASÁRSELO A OTRA PERSONA (amigo que empieza de cero)
+------------------------------------------------------------
+Si le pasas esta carpeta a alguien que parte de cero (solo
+sabe abrir VS Code y hacer un "hola mundo"), que siga esto:
+
+A) Adaptar dos cosas a SU máquina (2 minutos):
+   - Donde el manual dice "D:\proyectos\", poner la carpeta
+     donde ÉL guarde sus proyectos (créala si no existe).
+   - Donde pone "<tu-usuario>", poner su nombre de usuario
+     de Windows (la carpeta C:\Users\<su-usuario>).
+   Todo lo demás vale tal cual.
+
+B) Instalación desde cero (una sola vez, nivel global):
+   [ ] Instalar VS Code: https://code.visualstudio.com
+   [ ] Instalar Node.js LTS (>=18): https://nodejs.org
+       Comprobar en PowerShell: node --version
+       (si no lo reconoce: abre una terminal NUEVA).
+   [ ] Instalar Git: https://git-scm.com
+       Comprobar: git --version
+   [ ] En VS Code, instalar la extensión Claude Code.
+   [ ] Crear SU cuenta en OpenRouter y SU propia clave
+       (cada persona necesita la suya: nunca copies la
+       clave de otro ni la compartas).
+       Configurar Claude Code con OpenRouter siguiendo la
+       guía oficial de OpenRouter para Claude Code. La clave
+       queda guardada a nivel global, una sola vez:
+       C:\Users\<su-usuario>\.claude\settings.json
+   [ ] (Opcional, solo si usará Google Cloud)
+       Instalar Google Cloud CLI y hacer: gcloud auth login
+
+C) Empezar su primer proyecto con esta plantilla:
+   1. Lee la sección 1 de este manual (los dos niveles).
+   2. Copia esta carpeta, renómbrala a su proyecto y ábrela
+      en VS Code (ritual de la sección 3).
+   3. Rellena CLAUDE.md / AGENTS.md con su proyecto.
+   4. Crea .env.local con las claves DE SU proyecto
+      (script pedir-clave.ps1 o copia manual de .env.example).
+   5. Lee la sección 4 para saber qué hace cada archivo.
+
+D) Notas para él:
+   - No necesita Antigravity para seguir: puede usar
+     VS Code + Claude Code como tú.
+   - Si un vídeo del curso dice "en Antigravity...", que
+     adapte el paso a su editor y pregunte si se atasca.
+   - Errores típicos al principio: olvidar reiniciar el
+     servidor tras cambiar .env.local, y tener dos
+     servidores ocupando el mismo puerto (dejar solo uno).
+   - Al copiar la plantilla, el .mcp.json de ejemplo
+     (Google Cloud) se puede borrar si no lo necesita.
+
+------------------------------------------------------------
+9) EMPIEZA SIN GASTAR UN EURO (rutas gratuitas)
+------------------------------------------------------------
+No hace falta pagar ninguna IA para usar esta plantilla.
+Elige la ruta que prefieras; cada persona usa SUS claves,
+configuradas una sola vez en SU pc (nunca compartidas,
+nunca subidas a git):
+
+Ruta 1 — OpenCode gratis, sin claves (la más directa):
+  La plantilla ya trae activo "opencode/big-pickle".
+  Copia la carpeta, abre OpenCode y a trabajar: cero
+  cuentas, cero coste. Hay más modelos gratuitos: los ves
+  con /models (los que acaban en "-free" o son "opencode/...").
+
+Ruta 2 — OpenRouter con cuenta gratuita:
+  Crea tu cuenta gratis en https://openrouter.ai y tu
+  clave. En OpenCode: opencode auth login -> OpenRouter.
+  Con la clave gratuita tienes modelos :free (busca "free"
+  en https://openrouter.ai/models). Con saldo, los de
+  pago, si algún día quieres.
+
+Ruta 3 — Google AI Studio (clave gratuita):
+  En https://aistudio.google.com/apikey crea una clave
+  (te pedirá un proyecto de Google Cloud: crea uno nuevo,
+  p. ej. "mi-proyecto"). En OpenCode: opencode auth login
+  -> Google. La capa gratuita tiene límites diarios: si
+  te pasas, cambia con /models a otra ruta y listo.
+
+Y en VS Code + Claude Code hace falta una clave sí o sí
+(la extensión no trae modelos gratis propios): la forma
+gratuita es la misma clave de OpenRouter de la ruta 2,
+configurada una sola vez en tu carpeta de usuario.
+
+Scripts de primera configuración (carpeta scripts/):
+- comprobar-entorno.ps1: mira qué tienes instalado y qué
+  falta. No instala nada: solo informa.
+- instalar-opencode.ps1: instala el CLI de OpenCode paso
+  a paso (incluye el truco del permiso de npm y el aviso
+  de la terminal nueva). Al final sugiere conectar tus
+  proveedores con "opencode auth login" si quieres.

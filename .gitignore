@@ -1,0 +1,28 @@
+# dependencias
+/node_modules
+
+# next.js y otros builds
+/.next/
+/out/
+/build/
+/dist/
+
+# secretos (NUNCA a git)
+.env
+.env.local
+.env*.local
+
+# configuración personal de Claude Code en este proyecto
+.claude/settings.local.json
+
+# datos locales de desarrollo
+data/
+
+# logs y sistema
+*.log
+.DS_Store
+Thumbs.db
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts

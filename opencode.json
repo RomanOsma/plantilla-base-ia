@@ -1,0 +1,42 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Ejemplo mínimo para OpenCode.
+  //
+  // IMPORTANTE: los proveedores y sus claves se conectan UNA SOLA
+  // VEZ a nivel global, con "opencode auth login", y valen para
+  // TODOS tus proyectos. NO pongas claves en este archivo.
+  // Proveedores típicos para conectar: OpenRouter, Google (AI
+  // Studio). Los modelos gratuitos de OpenCode no necesitan clave.
+  //
+  // Lo único propio de cada proyecto es el MODELO POR DEFECTO:
+  // descomenta UNA sola línea (o ninguna, para usar el global).
+  // MODELO POR DEFECTO DE ESTA PLANTILLA: el gratis de OpenCode,
+  // para que cualquiera empiece sin claves ni gastar. Cámbialo
+  // descomentando otro (deja solo uno activo) o borra la linea
+  // para usar el modelo global de tu config de usuario.
+  "model": "opencode/big-pickle",
+  // "model": "openrouter/anthropic/claude-sonnet-4.5",  // OpenRouter (tu clave)
+  // "model": "google/gemini-2.5-flash",                 // Google AI Studio (gratis, con límites)
+  //
+  // Y en cualquier sesión cambias al instante con:  /models
+  "mcp": {
+    "google-cloud": {
+      "type": "local",
+      "command": ["npx", "-y", "@google-cloud/gcloud-mcp"],
+      "enabled": true
+    },
+    "chrome-devtools": {
+      "type": "local",
+      "command": ["npx", "-y", "chrome-devtools-mcp@latest", "--no-usage-statistics"],
+      "enabled": true
+    }
+    // Ejemplos de MCP remotos (del curso de MoureDev). Para usarlos,
+    // descomenta el que quieras; NUNCA pongas claves reales aquí:
+    // "context7": { "type": "remote", "url": "https://mcp.context7.com/mcp" },
+    // "github": { "type": "remote", "url": "https://api.githubcopilot.com/mcp/",
+    //             "oauth": false,
+    //             "headers": { "Authorization": "Bearer {env:GITHUB_PERSONAL_ACCESS_TOKEN}" } },
+    // "figma": { "type": "remote", "url": "https://mcp.figma.com/mcp" },      // OAuth con /mcps
+    // "supabase": { "type": "remote", "url": "https://mcp.supabase.com/mcp" }  // OAuth con /mcps
+  }
+}
