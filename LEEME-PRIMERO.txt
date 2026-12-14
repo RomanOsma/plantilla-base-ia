@@ -94,8 +94,15 @@ En el día a día, nada de esto se toca por proyecto.
        .\scripts\pedir-clave.ps1 -Nombre GEMINI_API_KEY -Extra 'GEMINI_MODEL=gemini-3.8-flash'
    Después reinicia el servidor de desarrollo (Ctrl+C y arrancar
    de nuevo) para que lea el .env.local actualizado.
-5) (Opcional) git init y primer commit, para empezar con
-   historial desde el día 1.
+5) OJO con Git al copiar: la carpeta copiada trae la
+   carpeta .git de la plantilla (su historial, sus etiquetas
+   y el remoto "origin" apuntando al repo de la plantilla).
+   Antes de tu primer commit, borra la carpeta .git de tu
+   copia (o quita el remoto con: git remote remove origin)
+   y haz git init limpio. Si no, tu primer push podría ir
+   a parar al repositorio de la plantilla en vez del tuyo.
+   Después: git init, primer commit (historial desde el
+   día 1) y, si quieres, tu propio remoto en GitHub.
 
 ------------------------------------------------------------
 4) QUÉ HACE CADA ARCHIVO DE ESTA PLANTILLA
@@ -160,13 +167,16 @@ Para el editor y las herramientas:
     cambios actuales por el agente reviewer, sin tocar
     código). Los comandos integrados de OpenCode están en
     docs/comandos-opencode.md.
-  - .agents/skills/ — habilidades que OpenCode carga cuando
-    la tarea encaja: sdd (el flujo), local-dates (fechas sin
+  - .agents/skills/ (con copia en .claude/skills/ para
+    Claude Code) — habilidades que OpenCode carga cuando la
+    tarea encaja: sdd (el flujo), local-dates (fechas sin
     errores de zona horaria) y un starter pack de terceros
     (frontend-design, find-skills, web-design-guidelines,
     grill-me, systematic-debugging, to-spec, handoff y
     prototype). skills-lock.json apunta de dónde salió cada
-    una y su carpeta trae su licencia.
+    una; casi todas traen su licencia en su carpeta (la
+    excepción es web-design-guidelines, cuyo repo de origen
+    no trae archivo de licencia).
     Ojo con to-spec: convierte la conversación en spec sin
     entrevistar, pero su texto original publica la spec en
     un issue tracker (GitHub) con etiquetas de otro flujo
@@ -206,6 +216,12 @@ Para las claves de cada proyecto:
   reales, como debe ser). Se copia como .env.local.
 - .gitignore — protege .env.local y la configuración
   personal para que nunca suban a GitHub.
+- .gitattributes — fuerza saltos de línea LF en cualquier
+  sistema operativo: adiós a los avisos LF→CRLF y a los
+  scripts .sh rotos al clonar en Windows.
+- .editorconfig — UTF-8 SIN BOM en cualquier editor (VS
+  Code lo lee solo): es la vacuna contra el fallo que
+  hacía desaparecer los comandos /sdd-* en OpenCode.
 - scripts/pedir-clave.ps1 — versión genérica del script de
   Santa: pide la clave oculta y la guarda en .env.local sin
   borrar el resto. Ejemplo:

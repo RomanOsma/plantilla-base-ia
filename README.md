@@ -6,7 +6,7 @@ Esqueleto completo y copiable para empezar cualquier proyecto programando con ay
 
 ## Empieza en 3 minutos
 
-1. Copia esta carpeta entera y renómbrala con el nombre de tu proyecto.
+1. Copia esta carpeta entera y renómbrala con el nombre de tu proyecto. **Importante:** borra la carpeta `.git` de la copia antes de tu primer commit (trae el historial y el remoto de la plantilla); el manual (sección 3) lo explica.
 2. Ábrela en VS Code (o en OpenCode) y rellena en `CLAUDE.md` / `AGENTS.md` de qué va tu proyecto (2-4 líneas).
 3. Crea las claves de tu proyecto: copia `.env.example` como `.env.local` o usa `scripts/pedir-clave.ps1`.
 
@@ -49,9 +49,12 @@ Base/
 ├── opencode.json           Modelos y MCP para OpenCode
 ├── .mcp.json               MCP para Claude Code (ejemplo)
 ├── .claude/ .vscode/       Configuración de Claude Code y VS Code
-├── .agents/skills/         Skills reutilizables
+├── .agents/skills/         Skills reutilizables (copia en .claude/skills/)
 ├── .opencode/              Agentes y comandos propios
+├── .gitattributes          Saltos de línea LF siempre (al clonar)
+├── .editorconfig           UTF-8 sin BOM en cualquier editor
 ├── docs/constitution.md    Principios del proyecto
+├── docs/comandos-opencode.md  Chuleta de comandos de OpenCode
 ├── specs/                  Flujo SDD (README + 000-plantilla/)
 ├── scripts/                comprobar-entorno, instalar-opencode, pedir-clave
 └── .env.example            Claves de tu proyecto (copiar a .env.local)
@@ -59,4 +62,4 @@ Base/
 
 ## Licencia
 
-MIT para lo propio de esta plantilla (ver [`LICENSE`](LICENSE)). Las skills de terceros conservan sus licencias, incluidas en cada carpeta.
+MIT para lo propio de esta plantilla (ver [`LICENSE`](LICENSE)). Las skills de terceros conservan sus licencias: la mayoría la incluye en su carpeta (`LICENSE.txt`); la procedencia y el commit exacto de cada una están en `skills-lock.json` (salvo `web-design-guidelines`, cuyo repo de origen no trae archivo de licencia detectado).

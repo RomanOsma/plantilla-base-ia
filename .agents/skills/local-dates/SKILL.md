@@ -1,9 +1,9 @@
 ---
 name: local-dates
-description: Úsala siempre que escribas, modifiques o revises código que trabaje con fechas, días, semanas o rachas en el Diario de Estudio.
+description: Úsala siempre que escribas, modifiques o revises código que trabaje con fechas, días, semanas o rachas en este proyecto.
 ---
 
-# Fechas locales en el Diario de Estudio
+# Fechas locales en este proyecto
 
 Las fechas son la mayor fuente de bugs de este proyecto. Sigue esta guía siempre que toques código con fechas.
 
@@ -14,7 +14,7 @@ Las fechas son la mayor fuente de bugs de este proyecto. Sigue esta guía siempr
 - Para convertir "AAAA-MM-DD" en fecha, usa new Date(año, mes - 1, día). Nunca new Date("AAAA-MM-DD"): se interpreta en UTC.
 - Nunca uses toISOString() para obtener el día: devuelve la fecha en UTC.
 - Para sumar o restar días, usa setDate(getDate() ± n), nunca milisegundos (24 h no siempre es un día por los cambios de hora).
-- Reutiliza las funciones de fechas que ya existan en app.js antes de crear otras nuevas.
+- Reutiliza las funciones de fechas que ya existan en el código del proyecto antes de crear otras nuevas.
 
 ## Checklist de revisión
 
