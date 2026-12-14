@@ -34,3 +34,11 @@ Probar-Comando 'gcloud'   'Google Cloud CLI'     'https://cloud.google.com/sdk/d
 Write-Host "`nSi falta algo: instala ese elemento y abre una terminal NUEVA de PowerShell antes de seguir."
 Write-Host "Despues, conecta tus proveedores una sola vez:  opencode auth login"
 Write-Host "(Sin conectar ninguno, OpenCode ya funciona con sus modelos gratuitos.)"
+
+# Pausa final solo en consola interactiva (si alguien lo lanzo con
+# doble clic / "Ejecutar con PowerShell", que pueda leer el resultado).
+# Con la entrada redirigida (automatizacion) no espera nada.
+if (-not [Console]::IsInputRedirected) {
+  Write-Host "`nPulsa Enter para cerrar esta ventana..."
+  [void][Console]::ReadLine()
+}

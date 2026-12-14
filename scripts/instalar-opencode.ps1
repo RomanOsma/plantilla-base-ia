@@ -57,3 +57,9 @@ Siguiente paso:
    Sin este paso, OpenCode ya funciona con sus modelos
    gratuitos (opencode/big-pickle y similares).
 '@
+
+# Pausa final solo en consola interactiva (ver comprobar-entorno.ps1).
+if (-not [Console]::IsInputRedirected) {
+  Write-Host "`nPulsa Enter para cerrar esta ventana..."
+  [void][Console]::ReadLine()
+}
