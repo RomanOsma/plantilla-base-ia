@@ -8,6 +8,21 @@ Este archivo es el manual completo: si vuelves dentro de un
 mes sin acordarte de nada, lee esto entero (5 minutos) y lo
 tendrás todo de nuevo en la cabeza.
 
+Orientación: esta plantilla está orientada a Windows con
+PowerShell. Sus scripts (.ps1, robocopy) y sus pasos
+asumen Windows: no la esperes multiplataforma.
+
+Índice:
+1) LA IDEA CLAVE: DOS NIVELES DE CONFIGURACIÓN
+2) LO QUE YA ESTÁ HECHO UNA VEZ Y NO HAY QUE REPETIR
+3) CÓMO USAR ESTA PLANTILLA (ritual de 3 minutos)
+4) QUÉ HACE CADA ARCHIVO DE ESTA PLANTILLA
+5) REGLAS DE ORO (secretos y orden)
+6) SI VUELVES EN UN MES Y NO TE ACUERDAS DE NADA (TL;DR)
+7) NOTAS DE WINDOWS (incidencias ya conocidas)
+8) PARA PASÁRSELO A OTRA PERSONA (amigo que empieza de cero)
+9) EMPIEZA SIN GASTAR UN EURO (rutas gratuitas)
+
 ------------------------------------------------------------
 1) LA IDEA CLAVE: DOS NIVELES DE CONFIGURACIÓN
 ------------------------------------------------------------
@@ -177,6 +192,27 @@ Para el editor y las herramientas:
     cambios actuales por el agente reviewer, sin tocar
     código). Los comandos integrados de OpenCode están en
     docs/comandos-opencode.md.
+  Dos rutas de trabajo SDD (no las mezcles a mitad de tarea):
+  - Ruta de comandos: tú tecleas cada /sdd-* en orden y paras
+    en cada aprobación. Cada comando corre con el agente
+    integrado que le asigna su frontmatter: plan en spec,
+    clarify, plan, tasks, status y change; build en
+    implement y validate.
+  - Ruta coordinator: hablas con coordinator, el subagente
+    primario, que delega por fases en planner, implementer
+    y reviewer pasándoles el contexto completo en cada
+    llamada (los subagentes no ven esta conversación).
+  Elige los comandos si quieres dirigir fase a fase
+  tecleando cada paso; elige coordinator si quieres que
+  reparta el flujo entero delegando. /feature no es una
+  tercera ruta completa: es el modo plan para ideas
+  pequeñas. Ambas rutas escriben las mismas specs/NNN-*/
+  (spec, plan, tasks) y en los mismos estados de
+  aprobación. Regla para no mezclarlas: no cambies de ruta
+  dentro de una misma tarea (de empezarla a marcarla);
+  entre tareas de una misma spec sí puedes cambiar, en esa
+  frontera, dejando la tarea anterior marcada y el
+  contexto al día.
   - .agents/skills/ (con copia en .claude/skills/ para
     Claude Code) — habilidades que OpenCode carga cuando la
     tarea encaja: sdd (el flujo), local-dates (fechas sin
@@ -325,6 +361,15 @@ Para las claves de cada proyecto:
   que en Claude Code. Por eso .vscode/mcp.json usa la forma
   "cmd /c npx" (command "cmd" + args "/c", "npx", ...), no
   la directa: si tocas esa config, reinicia el editor.
+- Acentos rotos en la consola de PowerShell (se ven ?? o
+  caracteres raros al leer este manual): la causa probable
+  es la página de códigos de la consola, que pinta mal los
+  acentos, y no el archivo, que está en UTF-8 sin BOM.
+  Para distinguirlo: si el archivo se ve bien en el editor
+  (VS Code) pero mal en la consola, es la consola (revisa
+  la página de códigos o la fuente de la terminal); si
+  también se ve mal en el editor, ahí sí sospecha del
+  archivo.
 - gcloud puede fallar con "Python was not found" desde
   Git Bash: el "python" del PATH es el stub de la Microsoft
   Store y tapa al Python real. Arreglo: quitar el alias en
