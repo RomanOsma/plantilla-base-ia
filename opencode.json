@@ -31,8 +31,11 @@
       "enabled": true
     },
     // MCP remotos (del curso de MoureDev). NUNCA pongas claves reales
-    // aquí: GitHub usa tu token por variable de entorno (ver .env.local
-    // o tu sesión global) y Figma/Supabase se conectan con /mcps.
+    // aquí: GitHub lee su token de la variable
+    // GITHUB_PERSONAL_ACCESS_TOKEN presente en el entorno del sistema
+    // o de la sesión desde la que se lanza OpenCode (escribirlo solo
+    // en .env.local no basta si no se carga antes en ese entorno).
+    // Figma/Supabase se conectan con /mcps.
     "context7": { "type": "remote", "url": "https://mcp.context7.com/mcp" },
     "github": { "type": "remote", "url": "https://api.githubcopilot.com/mcp/",
                 "oauth": false,

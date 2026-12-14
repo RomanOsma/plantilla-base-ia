@@ -38,7 +38,7 @@ Cada persona usa **sus** claves: se conectan una sola vez a nivel global (`openc
 - **Flujo SDD**: `docs/constitution.md` (tus principios) y `specs/` con su README y la plantilla `000-plantilla/` (spec → plan → tasks, test primero).
 - **Memoria entre sesiones**: `MEMORY.md` con la estructura ya puesta.
 - **Editores y herramientas**: `.vscode/` (ajustes, extensiones recomendadas, MCP), `.mcp.json` (MCP de Google Cloud para Claude Code, ejemplo), `opencode.json` (modelo por defecto gratis + MCP activos: google-cloud y chrome-devtools en local, y context7, github, figma y supabase remotos; GitHub usa tu token por variable de entorno y Figma/Supabase se conectan la primera vez con `/mcps`).
-- **Seguridad**: `.env.example` sin claves reales y `.gitignore` protegiendo secretos y configuración personal.
+- **Seguridad**: `.env.example` sin claves reales y `.gitignore` protegiendo secretos y configuración personal. El token de GitHub tiene dos vías: la que alimenta el MCP de OpenCode es la variable `GITHUB_PERSONAL_ACCESS_TOKEN` del entorno del sistema/sesión desde el que se lanza OpenCode, y `.env.local` (donde lo guarda `scripts/pedir-clave.ps1`, nunca versionado) solo llegaría si se carga antes en ese entorno: escribirlo solo en `.env.local` no basta.
 
 ## Estructura
 

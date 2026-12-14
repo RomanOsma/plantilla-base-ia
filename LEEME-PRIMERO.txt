@@ -224,6 +224,15 @@ Para el editor y las herramientas:
 Para las claves de cada proyecto:
 - .env.example — la lista de claves a rellenar (sin claves
   reales, como debe ser). Se copia como .env.local.
+  Ojo con el token de GitHub, que tiene dos vías distintas:
+  (a) la que alimenta el MCP de GitHub de OpenCode es la
+  variable GITHUB_PERSONAL_ACCESS_TOKEN presente en el
+  entorno del sistema o de la sesión desde la que lanzas
+  OpenCode; y (b) .env.local vive en la carpeta del proyecto
+  pero excluido de git (nunca se versiona; lo escribe
+  scripts/pedir-clave.ps1) y solo llegaría a OpenCode si
+  alguien lo carga en su entorno antes de lanzarlo:
+  escribir el valor solo en .env.local NO basta.
 - .gitignore — protege .env.local y la configuración
   personal para que nunca suban a GitHub.
 - .gitattributes — fuerza saltos de línea LF en cualquier
