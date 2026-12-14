@@ -40,18 +40,20 @@ if (-not [string]::IsNullOrWhiteSpace($Extra)) {
 }
 $lineas = @()
 if (Test-Path $envFile) {
-  $lineas = Get-Content $envFile | Where-Object {
+  $lineas = @(Get-Content $envFile -Encoding UTF8 | Where-Object {
     $linea = $_.Trim()
     $coincide = $false
     foreach ($n in $nombres) {
       if ($linea -match "^$([regex]::Escape($n))\s*=") { $coincide = $true }
     }
     -not $coincide
-  }
+  })
 }
 $lineas += "${Nombre}=$apiKey"
 if (-not [string]::IsNullOrWhiteSpace($Extra)) { $lineas += $Extra }
-$lineas | Set-Content -Path $envFile -Encoding Ascii
+# UTF-8 sin BOM: en PS 5.1, Set-Content -Encoding UTF8 anade BOM
+# y -Encoding Ascii sustituia los caracteres acentuados por '?'.
+[IO.File]::WriteAllLines($envFile, [string[]]$lineas, (New-Object Text.UTF8Encoding($false)))
 
 $apiKey = $null
 Write-Host "`nGuardado en: $envFile" -ForegroundColor Green
