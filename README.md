@@ -6,7 +6,7 @@ Esqueleto completo y copiable para empezar cualquier proyecto programando con ay
 
 ## Empieza en 3 minutos
 
-1. Copia esta carpeta entera y renómbrala con el nombre de tu proyecto. **Importante:** borra la carpeta `.git` de la copia antes de tu primer commit (trae el historial y el remoto de la plantilla); el manual (sección 3) lo explica.
+1. Crea tu proyecto con `scripts/nuevo-proyecto.ps1 -Destino D:\proyectos\mi-proyecto` (copia la plantilla sin `.git` ni `node_modules`, hace `git init` y el primer commit), o copia esta carpeta entera y renómbrala. **Importante si copiaste desde un clon:** borra la carpeta `.git` de la copia antes de tu primer commit (trae el historial y el remoto de la plantilla; si descargaste el ZIP no existe); el manual (sección 3) lo explica.
 2. Ábrela en VS Code (o en OpenCode) y rellena en `CLAUDE.md` / `AGENTS.md` de qué va tu proyecto (2-4 líneas).
 3. Crea las claves de tu proyecto: copia `.env.example` como `.env.local` o usa `scripts/pedir-clave.ps1`.
 
@@ -28,6 +28,7 @@ Cada persona usa **sus** claves: se conectan una sola vez a nivel global (`openc
 | `comprobar-entorno.ps1` | Mira qué tienes instalado (Node, Git, VS Code, OpenCode…) y qué falta. No instala nada. |
 | `instalar-opencode.ps1` | Instala el comando `opencode` paso a paso, incluido el aviso de la terminal nueva. |
 | `pedir-clave.ps1` | Guarda una clave de tu proyecto en `.env.local` (oculta, sin borrar el resto). |
+| `nuevo-proyecto.ps1` | Crea un proyecto nuevo desde la plantilla (copia sin `.git` ni `node_modules`, `git init` y primer commit). |
 
 ## Qué trae la plantilla
 
@@ -56,7 +57,7 @@ Base/
 ├── docs/constitution.md    Principios del proyecto
 ├── docs/comandos-opencode.md  Chuleta de comandos de OpenCode
 ├── specs/                  Flujo SDD (README + 000-plantilla/)
-├── scripts/                comprobar-entorno, instalar-opencode, pedir-clave
+├── scripts/                comprobar-entorno, instalar-opencode, pedir-clave, nuevo-proyecto
 └── .env.example            Claves de tu proyecto (copiar a .env.local)
 ```
 
