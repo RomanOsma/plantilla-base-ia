@@ -6,7 +6,7 @@
         "/c",
         "npx",
         "-y",
-        "@google-cloud/gcloud-mcp"
+        "@google-cloud/gcloud-mcp@0.5.3"
       ]
     }
   }

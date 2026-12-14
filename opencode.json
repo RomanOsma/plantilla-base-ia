@@ -22,12 +22,12 @@
   "mcp": {
     "google-cloud": {
       "type": "local",
-      "command": ["npx", "-y", "@google-cloud/gcloud-mcp"],
+      "command": ["npx", "-y", "@google-cloud/gcloud-mcp@0.5.3"],
       "enabled": true
     },
     "chrome-devtools": {
       "type": "local",
-      "command": ["npx", "-y", "chrome-devtools-mcp@latest", "--no-usage-statistics"],
+      "command": ["npx", "-y", "chrome-devtools-mcp@1.16.0", "--no-usage-statistics"],
       "enabled": true
     },
     // MCP remotos (del curso de MoureDev). NUNCA pongas claves reales
