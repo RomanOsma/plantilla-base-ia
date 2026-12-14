@@ -4,6 +4,48 @@ mode: subagent
 permissions:
   - action: shell
     resource: "*"
+    effect: ask
+  - action: shell
+    resource: "node --test*"
+    effect: allow
+  - action: shell
+    resource: "npm test*"
+    effect: allow
+  - action: shell
+    resource: "git diff*"
+    effect: allow
+  - action: shell
+    resource: "git status*"
+    effect: allow
+  - action: shell
+    resource: "git log*"
+    effect: allow
+  - action: shell
+    resource: "git add*"
+    effect: allow
+  - action: shell
+    resource: "git --version*"
+    effect: allow
+  - action: shell
+    resource: "node --version*"
+    effect: allow
+  - action: shell
+    resource: "npm --version*"
+    effect: allow
+  - action: shell
+    resource: "npx --version*"
+    effect: allow
+  - action: shell
+    resource: "opencode --version*"
+    effect: allow
+  - action: shell
+    resource: "code --version*"
+    effect: allow
+  - action: shell
+    resource: "gcloud --version*"
+    effect: allow
+  - action: shell
+    resource: "powershell --version*"
     effect: allow
   - action: webfetch
     resource: "*"
