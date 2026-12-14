@@ -180,6 +180,10 @@ Para el editor y las herramientas:
   Supabase pueden pedir conectarse la primera vez con
   /mcps; GitHub usa tu token por variable de entorno, nunca
   escrita en el archivo.
+  Si quieres entender qué es MCP con calma, la introducción
+  oficial (en inglés) está en
+  https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro
+  (qué es, qué permite conectar y por qué importa).
 
 Para las claves de cada proyecto:
 - .env.example — la lista de claves a rellenar (sin claves
@@ -246,6 +250,24 @@ Para las claves de cada proyecto:
   "gcloud --version" funcionen.
 - "npm no se reconoce": falta Node.js o la terminal es
   antigua: instala Node LTS y abre una terminal NUEVA.
+- "opencode no se reconoce" en PowerShell: el CLI no está
+  instalado o la terminal se abrió antes de instalarlo.
+  Solución: ejecuta scripts\instalar-opencode.ps1 (o
+  "npm install -g opencode-ai" permitiendo antes el script
+  con "npm config set allow-scripts=opencode-ai
+  --location=user"), cierra la terminal y abre una NUEVA.
+- OpenCode no arranca tras tocar su base de datos
+  ("Database is not empty and has no session table" o
+  "Server failed to handle the request"): el archivo
+  opencode.db quedó corrupto. Con OpenCode cerrado,
+  renómbralo (p. ej. a opencode.db.bak) y vuelve a abrir:
+  se crea uno nuevo limpio. Tus claves NO se pierden
+  (viven en auth.json, otro archivo); solo se pierde el
+  historial de conversaciones guardado en esa base.
+- Error de modelo no encontrado: el nombre del modelo en
+  opencode.json no existe o ese proveedor no está
+  conectado. Arranca OpenCode, escribe /models y elige
+  uno de la lista; o revisa la línea "model".
 
 ------------------------------------------------------------
 8) PARA PASÁRSELO A OTRA PERSONA (amigo que empieza de cero)
