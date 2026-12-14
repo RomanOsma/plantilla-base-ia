@@ -153,15 +153,31 @@ Para el editor y las herramientas:
     uno ve solo el contexto que le pases: sé generoso al
     delegar, explícale todo en cada llamada.
   - .opencode/commands/ — comandos propios: /feature (idea
-    pequeña, modo plan) y la familia /sdd-* (spec, clarify,
+    pequeña, modo plan), la familia /sdd-* (spec, clarify,
     plan, tasks, implement, validate, status...): el flujo
-    completo de trabajo guiado.
+    completo de trabajo guiado; /handoff (cierra la sesión
+    dejando relevo y MEMORY.md al día) y /review (pasa los
+    cambios actuales por el agente reviewer, sin tocar
+    código). Los comandos integrados de OpenCode están en
+    docs/comandos-opencode.md.
   - .agents/skills/ — habilidades que OpenCode carga cuando
     la tarea encaja: sdd (el flujo), local-dates (fechas sin
     errores de zona horaria) y un starter pack de terceros
     (frontend-design, find-skills, web-design-guidelines,
-    grill-me, systematic-debugging). skills-lock.json apunta
-    de dónde salió cada una.
+    grill-me, systematic-debugging, to-spec, handoff y
+    prototype). skills-lock.json apunta de dónde salió cada
+    una y su carpeta trae su licencia.
+    Ojo con to-spec: convierte la conversación en spec sin
+    entrevistar, pero su texto original publica la spec en
+    un issue tracker (GitHub) con etiquetas de otro flujo
+    que esta plantilla NO configura. En estos proyectos
+    manda el SDD local (specs/NNN-*/ con spec+plan+tasks);
+    usa to-spec solo como borrador rápido de conversación
+    y pásalo luego a specs/ con /sdd-spec, o ignórala.
+    handoff guarda el relevo en la carpeta temporal (no en
+    el proyecto) y complementa a MEMORY.md; prototype es
+    código desechable para responder una duda: vale solo
+    si queda marcado como prototipo y fuera de main.
   - docs/constitution.md — tus principios de calidad (los 6
     del curso): léela antes de cada spec; manda sobre el
     resto. Adáptala a tu manera de trabajar.
@@ -211,6 +227,20 @@ Para las claves de cada proyecto:
   su nube) va en .env.local y en las variables del despliegue.
 - Los scripts .ps1 se ejecutan con:
     powershell -ExecutionPolicy Bypass -File .\scripts\<nombre>.ps1
+- Antes de añadir un MCP o una skill nueva a un proyecto:
+  1. Fuente oficial o autor conocido. Si está en skills.sh,
+     mira su auditoría (pestaña «Safe»/Pass) antes de copiar.
+  2. Lee su SKILL.md o su configuración: un MCP local
+     ejecuta código en tu PC con tus permisos. Desconfía
+     de comandos raros (sudo, borrados, envíos a la red).
+  3. Claves solo por variable de entorno u auth global,
+     nunca escritas en opencode.json ni en el SKILL.md.
+  4. Permisos mínimos: activa solo el servidor o la skill
+     que vayas a usar y desactiva el resto cuando no toque.
+  5. Prefiere una versión fijada frente a «@latest» cuando
+     el paquete lo permita, y pruébalo tras instalarlo
+     (p. ej. "opencode mcp list") revisando el git diff
+     antes de commitear nada.
 
 ------------------------------------------------------------
 6) SI VUELVES EN UN MES Y NO TE ACUERDAS DE NADA (TL;DR)

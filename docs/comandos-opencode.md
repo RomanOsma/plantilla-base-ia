@@ -11,9 +11,9 @@ Los comandos que más vas a usar dentro de OpenCode, explicados en una línea. F
 | `/models` | Cambia de modelo en caliente: OpenRouter, Google o los gratuitos de OpenCode. |
 | `/mcps` | Lista los servidores MCP (los de `opencode.json`) y los conecta la primera vez. |
 | `/init` | Genera un `AGENTS.md` analizando el proyecto (punto de partida: luego se edita a mano). |
-| `/agents` o `TAB` / `Shift+TAB` | Cambia de agente: entre Build (programa) y Plan (solo planifica). |
+| `/agents` o `Shift+TAB` | Cambia de agente: entre Build (programa) y Plan (solo planifica). Con `Ctrl+X` y luego `A` abres el selector de agentes. |
 | `/new` | Empieza una conversación nueva. |
-| `/session` | Gestiona sesiones: retoma una conversación anterior. |
+| `/sessions` | Gestiona sesiones: retoma una conversación anterior. |
 | `/status` | Estado de la sesión actual (modelo activo, etc.). |
 | `/compact` | Resume/compacta una conversación muy larga para seguir sin perder el hilo. |
 | `/undo` / `/redo` | Deshace / rehace el último cambio del agente. |
@@ -28,6 +28,8 @@ Definidos en `.opencode/commands/` — funcionan en cualquier proyecto copiado d
 
 - `/feature <idea>` — El flujo rápido para una idea pequeña, en modo plan.
 - `/sdd-spec`, `/sdd-clarify`, `/sdd-plan`, `/sdd-tasks`, `/sdd-implement`, `/sdd-validate`, `/sdd-status`, `/sdd-change`, `/sdd-constitution` — El flujo SDD completo, paso a paso (ver `specs/README.md`).
+- `/handoff <siguiente sesión>` — Cierra la sesión: actualiza `MEMORY.md` y deja un documento de relevo (skill `handoff`) para retomar sin perder el hilo.
+- `/review [cambios]` — Pasa los cambios actuales por el agente `reviewer` (revisa sin tocar código). Sin argumento, revisa lo que haya en `git diff`.
 
 ## Truco rápido
 
