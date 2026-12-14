@@ -11,6 +11,7 @@ Esqueleto completo y copiable para empezar cualquier proyecto programando con ay
 3. Crea las claves de tu proyecto: copia `.env.example` como `.env.local` o usa `scripts/pedir-clave.ps1`.
 
 El manual completo, paso a paso y con el porqué de cada archivo, está en [`LEEME-PRIMERO.txt`](LEEME-PRIMERO.txt).
+Resumen legible de la auditoría que dio lugar a la v1.2.6: [`docs/resumen-v1.2.6.md`](docs/resumen-v1.2.6.md).
 
 ## Sin gastar un euro (rutas gratuitas)
 
