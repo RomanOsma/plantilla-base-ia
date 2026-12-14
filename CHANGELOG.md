@@ -1,8 +1,55 @@
 # Registro de cambios — Plantilla Base
 
-Retrospectivo de las versiones etiquetadas entre v1.0.0 y
-v1.2.5, en orden descendente. La entrada de la próxima
-versión se añadirá solo cuando esa versión se publique.
+Registro de cambios de las versiones etiquetadas de la
+plantilla, en orden descendente.
+
+## v1.2.6 — 2026-12-14
+
+### Añadido
+
+- Verificador local de la plantilla
+  (`scripts/verificar-plantilla.ps1`, PowerShell 5.1):
+  sintaxis, JSON/JSONC, frontmatter, sincronía de skills,
+  BOM, secretos y scripts documentados; acumula los fallos
+  y termina con código de salida.
+- Memoria vacía para proyectos nuevos
+  (`scripts/memoria-vacia.md`): `nuevo-proyecto.ps1` la
+  deja como `MEMORY.md` del proyecto nuevo y la memoria
+  real de Base ya no se hereda.
+- Registro de cambios retrospectivo (este archivo, de
+  v1.0.0 a v1.2.5) y molde `specs/000-plantilla/` alineado
+  con la skill SDD, con ejemplos en sus tres archivos.
+- Manual ordenado al principio: declaración de
+  Windows/PowerShell e índice de sus nueve secciones en
+  `LEEME-PRIMERO.txt`.
+
+### Cambiado
+
+- Token de GitHub documentado sin ningún valor real: la
+  vía del entorno del sistema/sesión que lee OpenCode,
+  distinta de guardar el valor solo en `.env.local`.
+- Comando de tests generalizado desde «Comandos útiles»
+  en agentes, comandos y skill SDD: en Base manda su
+  verificador y el ejemplo de JavaScript queda solo
+  etiquetado como ejemplo.
+- MCP locales con `cmd /c npx` en los tres editores y
+  declaración por editor: los seis en OpenCode, y
+  `google-cloud`, `chrome-devtools` y `context7` en
+  Claude Code y VS Code (tabla en el manual §4).
+- Manual: explicación de las dos rutas SDD en §4 y aviso
+  de acentos por página de códigos de la consola en §7.
+- Memoria real de mantenimiento de Base, y aviso en
+  `.gitignore` de que las entradas de builds y `data/`
+  son genéricas de la plantilla.
+
+### Corregido
+
+- `pedir-clave.ps1` ya no corrompe los acentos: lectura
+  UTF-8 explícita y escritura UTF-8 sin BOM en
+  PowerShell 5.1.
+- Permisos del implementador acotados: el shell pregunta
+  por defecto y solo permite sin preguntar la lista
+  cerrada de patrones fijada por la spec.
 
 ## v1.2.5 — 2026-12-14
 

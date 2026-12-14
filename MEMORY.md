@@ -7,9 +7,9 @@ sesiones NO existe si no se escribe.
 
 ## Estado actual
 
-- Base v1.2.5 (f2bcbbb) + spec 001 implementada en local:
-  T1-T10 commiteados (ahead de origin/main, sin push ni
-  etiqueta v1.2.6); verificador y barrido RF en verde.
+- Base v1.2.6 publicada (spec 001): verificación RF-17
+  cerrada en el punto de parada antes del push; T1-T10 y
+  validación del reviewer en verde, repo publicado.
 - Memoria vacía activa desde T8: el proyecto nuevo recibe
   `scripts/memoria-vacia.md` como su `MEMORY.md`, no esta.
 
@@ -43,6 +43,6 @@ sesiones NO existe si no se escribe.
 
 ## Próximos pasos
 
-- Pendiente la validación formal posterior y, solo con
-  aprobación explícita del usuario, publicar (push +
-  etiqueta v1.2.6 y su entrada en el changelog).
+- Tras publicar v1.2.6, el siguiente paso es crear el próximo
+  proyecto desde esta plantilla o abrir la siguiente spec
+  (002) cuando haya una petición nueva.
