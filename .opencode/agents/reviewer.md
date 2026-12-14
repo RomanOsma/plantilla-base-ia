@@ -31,7 +31,7 @@ Revísala como un QA muy profesional y lista: (1) ambigüedades, (2) contradicci
 
 ## Si te piden validar la implementación
 1. Lee spec.md, plan.md y tasks.md, y los cambios (usa git diff).
-2. Ejecuta node --test.
+2. Ejecuta el comando de tests definido en «Comandos útiles».
 3. Recorre la spec RF por RF: qué test lo cubre y su resultado. Los RF de interfaz, verifícalos con el MCP de Chrome DevTools (incluida la vista móvil).
 4. Comprueba los criterios de finalización, docs/constitution.md y las reglas de fechas (skill local-dates).
 

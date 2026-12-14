@@ -92,11 +92,9 @@
 
 ## Comandos útiles
 
-<!-- Rellena al crear el proyecto. Ejemplos:
-- Desarrollo: `npm run dev`
-- Comprobar que vive: `curl http://localhost:3000/api/health`
--->
--
+- Comprobar la plantilla Base: `.\scripts\verificar-plantilla.ps1`
+- Mirar el entorno: `.\scripts\comprobar-entorno.ps1`
+- Tests de un proyecto JavaScript (ejemplo, si aplica): `node --test`
 
 ## Notas del proyecto
 

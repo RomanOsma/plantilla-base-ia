@@ -29,7 +29,7 @@ Lee docs/constitution.md, AGENTS.md, MEMORY.md y el código afectado. Solo puede
 - Solo el QUÉ y el POR QUÉ: nada de stack, arquitectura ni archivos.
 
 ## Si te piden el plan y las tareas
-- Parte de la spec aprobada. Genera plan.md (archivos, funciones puras con "hoy" como parámetro, decisiones con la alternativa descartada, estrategia de tests con node --test, qué RF cubre cada parte).
+- Parte de la spec aprobada. Genera plan.md (archivos, funciones puras con "hoy" como parámetro, decisiones con la alternativa descartada, estrategia de tests con el comando de tests definido en «Comandos útiles», qué RF cubre cada parte).
 - Genera tasks.md: máximo 10 tareas, en orden, cada una con sus RF y "Hecho cuando:".
 
 ## Si te piden un cambio

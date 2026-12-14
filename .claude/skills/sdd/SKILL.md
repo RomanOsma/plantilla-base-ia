@@ -53,7 +53,7 @@ Cada RF debe ser verificable: nada de "rápido", "intenso" o "bonito" sin un cri
 
 ## Plan (plan.md)
 
-Archivos y responsabilidades · Funciones puras (con "hoy" como parámetro) · Algoritmo en pseudocódigo · Interfaz · Decisiones justificadas con su alternativa descartada · Estrategia de tests con `node --test`. Indica qué RF cubre cada parte.
+Archivos y responsabilidades · Funciones puras (con "hoy" como parámetro) · Algoritmo en pseudocódigo · Interfaz · Decisiones justificadas con su alternativa descartada · Estrategia de tests con el comando de tests definido en «Comandos útiles». Indica qué RF cubre cada parte.
 
 ## Tareas (tasks.md)
 
@@ -66,7 +66,7 @@ Máximo 20-30 min por tarea, en orden de dependencia. Si salen más de 10, prop�
 
 ## Implementación
 
-Una sola tarea cada vez: tests primero (en rojo), después el código, `node --test` en verde, marcar la tarea y parar.
+Una sola tarea cada vez: tests primero (en rojo), después el código, el comando de tests definido en «Comandos útiles» en verde, marcar la tarea y parar.
 
 ## Validación
 
