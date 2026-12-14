@@ -446,9 +446,15 @@ Scripts de primera configuración (carpeta scripts/):
   a paso (incluye el truco del permiso de npm y el aviso
   de la terminal nueva). Al final sugiere conectar tus
   proveedores con "opencode auth login" si quieres.
+- pedir-clave.ps1: pide una clave oculta y la guarda en
+  .env.local sin borrar el resto de claves (ver sección 4).
 - nuevo-proyecto.ps1: crea un proyecto nuevo desde esta
   plantilla (copia sin .git ni node_modules, git init y
   primer commit). Uso: -Destino D:\proyectos\mi-proyecto.
+- verificar-plantilla.ps1: comprueba la plantilla Base
+  (sintaxis de scripts, JSON, frontmatter, sincronía de
+  skills, BOM, secretos y que todos los scripts están en
+  esta lista) y termina con error si algo falla.
   No abras los .ps1 con doble clic (se abren en el editor o
   se cierran al terminar): ejecútalos con el comando de la
   sección 8.

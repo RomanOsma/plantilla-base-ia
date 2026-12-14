@@ -1,5 +1,4 @@
 {
-  // Ajustes del editor para este proyecto (se comparten en git).
   "editor.wordWrap": "on",
   "files.eol": "\n",
   "terminal.integrated.defaultProfile.windows": "PowerShell"

@@ -29,6 +29,7 @@ Cada persona usa **sus** claves: se conectan una sola vez a nivel global (`openc
 | `instalar-opencode.ps1` | Instala el comando `opencode` paso a paso, incluido el aviso de la terminal nueva. |
 | `pedir-clave.ps1` | Guarda una clave de tu proyecto en `.env.local` (oculta, sin borrar el resto). |
 | `nuevo-proyecto.ps1` | Crea un proyecto nuevo desde la plantilla (copia sin `.git` ni `node_modules`, `git init` y primer commit). |
+| `verificar-plantilla.ps1` | Comprueba la plantilla Base (sintaxis de scripts, JSON, frontmatter, sincronía de skills, BOM, secretos y scripts documentados) y termina con error si algo falla. |
 
 ## Qué trae la plantilla
 
@@ -57,7 +58,7 @@ Base/
 ├── docs/constitution.md    Principios del proyecto
 ├── docs/comandos-opencode.md  Chuleta de comandos de OpenCode
 ├── specs/                  Flujo SDD (README + 000-plantilla/)
-├── scripts/                comprobar-entorno, instalar-opencode, pedir-clave, nuevo-proyecto
+├── scripts/                comprobar-entorno, instalar-opencode, pedir-clave, nuevo-proyecto, verificar-plantilla
 └── .env.example            Claves de tu proyecto (copiar a .env.local)
 ```
 
