@@ -80,10 +80,18 @@ En el día a día, nada de esto se toca por proyecto.
 ------------------------------------------------------------
 3) CÓMO USAR ESTA PLANTILLA (ritual de 3 minutos)
 ------------------------------------------------------------
-1) Copia esta carpeta entera a D:\proyectos\
+1) Opción A (recomendada): crea el proyecto con el script, que
+   copia la plantilla sin su .git ni node_modules, hace git init
+   y el primer commit:
+       powershell -ExecutionPolicy Bypass -File .\scripts\nuevo-proyecto.ps1 -Destino D:\proyectos\mi-proyecto
+   Opción B (manual): copia esta carpeta entera a D:\proyectos\
    (clic derecho > Copiar, luego Pegar) y renómbrala con el
    nombre de tu proyecto, p. ej. "mi-proyecto".
 2) Abre la carpeta copiada en VS Code.
+   Para abrir una terminal YA DENTRO de la carpeta del proyecto:
+   - En VS Code: menú Terminal > Nueva terminal.
+   - En el Explorador de archivos: entra en la carpeta, clic
+     derecho > «Abrir en Terminal» (o «Abrir con PowerShell»).
 3) Rellena CLAUDE.md y AGENTS.md: título y 2-4 líneas sobre
    de qué va el proyecto. (Ya traen tus reglas: español,
    explicar antes de hacer, confirmar antes de cambiar...)
@@ -94,8 +102,10 @@ En el día a día, nada de esto se toca por proyecto.
        .\scripts\pedir-clave.ps1 -Nombre GEMINI_API_KEY -Extra 'GEMINI_MODEL=gemini-3.8-flash'
    Después reinicia el servidor de desarrollo (Ctrl+C y arrancar
    de nuevo) para que lea el .env.local actualizado.
-5) OJO con Git al copiar: la carpeta copiada trae la
-   carpeta .git de la plantilla (su historial, sus etiquetas
+5) OJO con Git al copiar: si copiaste la carpeta desde un clon,
+   la copia trae la carpeta .git de la plantilla (si descargaste
+   el ZIP desde GitHub no hay carpeta .git y este aviso no te
+   aplica). Esa .git trae su historial, sus etiquetas
    y el remoto "origin" apuntando al repo de la plantilla).
    Antes de tu primer commit, borra la carpeta .git de tu
    copia (o quita el remoto con: git remote remove origin)
@@ -314,6 +324,17 @@ Para las claves de cada proyecto:
   opencode.json no existe o ese proveedor no está
   conectado. Arranca OpenCode, escribe /models y elige
   uno de la lista; o revisa la línea "model".
+- Servidor MCP en rojo la primera vez (p. ej. figma o
+  supabase): es normal hasta conectarlo la primera vez; en
+  OpenCode usa /mcps y sigue el OAuth. En "opencode mcp list"
+  puede salir "failed" sin significar que la plantilla esté
+  rota.
+- Si "opencode mcp list" fallara en un proyecto nuevo con un
+  error de base de datos global (p. ej. "no such column:
+  project_id"), no bloquea el trabajo: la prueba real es que
+  "opencode" arranca y "opencode debug config" muestra tus
+  agentes y MCP. (No reproducido al crear un proyecto nuevo
+  desde la v1.2.3; se anota por si volviera a aparecer.)
 
 ------------------------------------------------------------
 8) PARA PASÁRSELO A OTRA PERSONA (amigo que empieza de cero)
@@ -335,6 +356,20 @@ B) Instalación desde cero (una sola vez, nivel global):
        (si no lo reconoce: abre una terminal NUEVA).
    [ ] Instalar Git: https://git-scm.com
        Comprobar: git --version
+   [ ] Instalar OpenCode (CLI) con el script de la plantilla.
+       En PowerShell, DENTRO de la carpeta descargada de la
+       plantilla:
+           powershell -ExecutionPolicy Bypass -File .\scripts\comprobar-entorno.ps1
+           powershell -ExecutionPolicy Bypass -File .\scripts\instalar-opencode.ps1
+       Al terminar: CIERRA esa terminal y abre una NUEVA.
+       Comprueba:  opencode --version
+       (Sin conectar ninguna clave, OpenCode ya funciona con
+       sus modelos gratuitos; ver la sección 9.)
+   [ ] Prueba de humo (30 segundos): dentro de tu primer
+       proyecto, con OpenCode abierto, pide: «sí, hazlo: crea
+       un index.html que diga Hola, mundo». La plantilla hace
+       que el agente explique antes de crear y pida
+       confirmación: respóndele «sí, hazlo» y creará el archivo.
    [ ] En VS Code, instalar la extensión Claude Code.
    [ ] Crear SU cuenta en OpenRouter y SU propia clave
        (cada persona necesita la suya: nunca copies la
@@ -353,6 +388,11 @@ C) Empezar su primer proyecto con esta plantilla:
    3. Rellena CLAUDE.md / AGENTS.md con su proyecto.
    4. Crea .env.local con las claves DE SU proyecto
       (script pedir-clave.ps1 o copia manual de .env.example).
+      Ojo, no confundir: .env.local guarda las claves DE TU
+      PROYECTO (las que usa tu app). «opencode auth login»
+      conecta los proveedores de OpenCode (OpenRouter/Google)
+      una vez en tu PC; no es una clave de proyecto ni va en
+      el repo.
    5. Lee la sección 4 para saber qué hace cada archivo.
 
 D) Notas para él:
@@ -406,3 +446,9 @@ Scripts de primera configuración (carpeta scripts/):
   a paso (incluye el truco del permiso de npm y el aviso
   de la terminal nueva). Al final sugiere conectar tus
   proveedores con "opencode auth login" si quieres.
+- nuevo-proyecto.ps1: crea un proyecto nuevo desde esta
+  plantilla (copia sin .git ni node_modules, git init y
+  primer commit). Uso: -Destino D:\proyectos\mi-proyecto.
+  No abras los .ps1 con doble clic (se abren en el editor o
+  se cierran al terminar): ejecútalos con el comando de la
+  sección 8.
