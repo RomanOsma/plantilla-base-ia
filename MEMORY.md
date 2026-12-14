@@ -7,9 +7,9 @@ sesiones NO existe si no se escribe.
 
 ## Estado actual
 
-- Base v1.2.5 (f2bcbbb) + spec 001 en curso: T1-T8
-  commiteados en local (ahead de origin/main, sin push
-  ni etiqueta v1.2.6); verificador en verde.
+- Base v1.2.5 (f2bcbbb) + spec 001 implementada en local:
+  T1-T10 commiteados (ahead de origin/main, sin push ni
+  etiqueta v1.2.6); verificador y barrido RF en verde.
 - Memoria vacía activa desde T8: el proyecto nuevo recibe
   `scripts/memoria-vacia.md` como su `MEMORY.md`, no esta.
 
@@ -43,6 +43,6 @@ sesiones NO existe si no se escribe.
 
 ## Próximos pasos
 
-- Seguir T9-T10 de la spec 001 (changelog, molde 000 y
-  verificación completa); no publicar (push ni etiqueta
-  v1.2.6) sin aprobación explícita del usuario.
+- Pendiente la validación formal posterior y, solo con
+  aprobación explícita del usuario, publicar (push +
+  etiqueta v1.2.6 y su entrada en el changelog).
