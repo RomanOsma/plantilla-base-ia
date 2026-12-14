@@ -2,8 +2,10 @@
 .SYNOPSIS
   Crea un proyecto nuevo desde esta plantilla (ritual de la seccion 3).
 .DESCRIPTION
-  1) Copia la plantilla al destino SIN la carpeta .git ni node_modules.
-  2) Hace git init limpio y el primer commit en el destino.
+  1) Copia la plantilla al destino SIN la carpeta .git ni node_modules
+     (ni scripts/memoria-vacia.md, que es solo la fuente en Base).
+  2) Deja esa memoria vacia como MEMORY.md del proyecto nuevo y hace
+     git init limpio y el primer commit en el destino.
   No borra ni sobrescribe nada: si el destino existe y no esta
   vacio, aborta con un mensaje. Si falta tu identidad de Git
   (user.name / user.email), deja el repo iniciado con todo
@@ -48,8 +50,14 @@ if (-not $Nombre) { $Nombre = Split-Path -Leaf $destinoFull }
 
 Write-Host "`n==> Creando '$Nombre' en $destinoFull" -ForegroundColor Cyan
 New-Item -ItemType Directory -Force -Path $destinoFull | Out-Null
-robocopy $plantillaFull $destinoFull /E /XD .git node_modules /NFL /NDL /NJH /NJS | Out-Null
+robocopy $plantillaFull $destinoFull /E /XD .git node_modules /XF memoria-vacia.md /NFL /NDL /NJH /NJS | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "Fallo la copia de la plantilla (robocopy, codigo $LASTEXITCODE)." }
+
+# La memoria de Base no se hereda: el proyecto nuevo nace con la
+# plantilla vacia, byte a byte desde scripts/memoria-vacia.md.
+# Con $ErrorActionPreference = 'Stop', si esta copia falla el
+# script se detiene en vez de entregar la memoria de Base.
+Copy-Item -LiteralPath (Join-Path $plantillaFull 'scripts\memoria-vacia.md') -Destination (Join-Path $destinoFull 'MEMORY.md') -Force
 
 Write-Host "`n==> git init y primer commit" -ForegroundColor Cyan
 git -C $destinoFull init | Out-Null
