@@ -15,7 +15,10 @@ Memoria del proyecto entre sesiones. Máxima ~50 líneas: resume o elimina lo qu
 ## Aprendizajes y errores a evitar
 
 <!-- Trampas ya conocidas, para no repetirlas. -->
--
+- En Windows, guarda los `.md` en UTF-8 **sin BOM**: con BOM
+  (p. ej. `Set-Content -Encoding UTF8` en PowerShell 5.1) el
+  frontmatter `---` deja de reconocerse y los comandos
+  `/feature` y `/sdd-*` no aparecen en OpenCode.
 
 ## Próximos pasos
 

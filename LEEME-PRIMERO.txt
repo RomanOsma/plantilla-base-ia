@@ -104,9 +104,14 @@ Para que la IA sepa cómo trabajas:
 - CLAUDE.md y AGENTS.md — tus reglas (español, explicar antes
   de hacer, secretos solo en .env.local, commits sin
   atribuciones) con huecos para rellenar de qué va cada
-  proyecto. Claude Code lee CLAUDE.md; OpenCode y otros
-  agentes leen AGENTS.md. Mismo contenido: si cambias una
-  regla, cámbiala en los dos.
+  proyecto, más las secciones de trabajo diario: leer la
+  constitution, la spec activa y MEMORY.md al empezar;
+  actualizar MEMORY.md al terminar; flujo SDD y harness
+  multiagente (comandos, agentes y MCP); y límites y
+  verificación antes de dar una tarea por terminada.
+  Claude Code lee CLAUDE.md; OpenCode y otros agentes leen
+  AGENTS.md. Mismo contenido: si cambias una regla, cámbiala
+  en los dos.
 - .claude/settings.json — permisos básicos de ejemplo
   (bloquea rm -rf y git push --force). Tu ajuste personal
   iría en .claude/settings.local.json, que crea Claude Code
@@ -169,12 +174,12 @@ Para el editor y las herramientas:
     (qué y por qué), plan.md (cómo) y tasks.md (pasitos con
     test primero). La carpeta 000-plantilla es el molde:
     cópiala, renómbrala (001, 002...) y rellénala.
-  En opencode.json ya vienen declarados los MCP del curso:
-  Chrome DevTools activo (para probar la web en un navegador
-  real) y ejemplos comentados de Context7, GitHub, Figma y
-  Supabase (algunos piden conectarse la primera vez con
+  En opencode.json ya vienen declarados y activos los MCP
+  del curso: Chrome DevTools y Google Cloud en local, y
+  Context7, GitHub, Figma y Supabase como remotos. Figma y
+  Supabase pueden pedir conectarse la primera vez con
   /mcps; GitHub usa tu token por variable de entorno, nunca
-  escrita en el archivo).
+  escrita en el archivo.
 
 Para las claves de cada proyecto:
 - .env.example — la lista de claves a rellenar (sin claves
