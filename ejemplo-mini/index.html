@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Ejemplo mini: el saludo</title>
+  <style>
+    body { font-family: sans-serif; margin: 2rem; }
+    #resultado { font-size: 1.25rem; }
+  </style>
+</head>
+<body>
+  <h1>Ejemplo mini: el saludo</h1>
+  <p>Escribe un nombre y pulsa el botón. Si lo dejas vacío, te saludará como visitante.</p>
+
+  <label for="nombre">Tu nombre:</label>
+  <input id="nombre" type="text" placeholder="Por ejemplo, Ana">
+  <button id="boton" type="button">Saludar</button>
+
+  <p id="resultado" aria-live="polite"></p>
+
+  <script src="saludo.js"></script>
+  <script>
+    document.getElementById('boton').addEventListener('click', function () {
+      var nombre = document.getElementById('nombre').value;
+      document.getElementById('resultado').textContent = crearSaludo(nombre);
+    });
+  </script>
+</body>
+</html>
