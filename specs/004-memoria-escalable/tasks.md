@@ -81,7 +81,7 @@ al final `.\scripts\verificar-plantilla.ps1` en verde.
     `sesiones/enunciado.md` existen con hashes de
     T2-T3 anteriores a su creación, anotados en acta.
 
-- [ ] **T5. Dos sesiones nuevas, una por condición (implementer).**
+- [x] **T5. Dos sesiones nuevas, una por condición (implementer).**
   RF-1, RF-3, RF-4, RF-9, RF-11, RNF-6
   - Responde el implementer (no el planner, que creó
     el corpus, ni el agente curador de T3, en sesión
