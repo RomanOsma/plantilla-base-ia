@@ -7,8 +7,9 @@ sesiones NO existe si no se escribe.
 
 ## Estado actual
 
-- Base v1.2.6 publicada (spec 001): RF-17 cerrada en el punto
-  de parada antes del push; T1-T10 y reviewer en verde.
+- Base v1.2.6 publicada + spec 002 implementada en local:
+  T1-T6 verificados (RF-1-RF-6), sin push ni etiqueta;
+  pendiente aprobación para publicar (p. ej. v1.2.7).
 - Memoria vacía activa desde T8: el proyecto nuevo recibe
   `scripts/memoria-vacia.md` como su `MEMORY.md`, no esta.
 
@@ -42,8 +43,6 @@ sesiones NO existe si no se escribe.
 
 ## Próximos pasos
 
-- Para una posible spec 002: checklist «primeros 10 minutos» en proyecto nuevo (rellenar AGENTS.md —nombre, tecnologías, Comandos útiles— y borrar o excluir `docs/resumen-v1.2.6.md` al copiar).
-- Script `publicar-version.ps1`: verificador + entrada de CHANGELOG + etiqueta coherentes en un solo paso.
+- Para una posible spec 003: script `publicar-version.ps1` (verificador + entrada de CHANGELOG + etiqueta coherentes en un solo paso).
 - CI en GitHub (runner Windows) que ejecute `scripts/verificar-plantilla.ps1` en cada push.
-- Ejemplo mini completo relleno (web estática con un test en verde), además de los moldes vacíos.
-- Verificador: sincronía `AGENTS.md` ↔ `CLAUDE.md` y que las skills de `.claude` lleguen como archivos reales en un clon fresco (no depender de junctions de esta máquina).
+- Verificador: sincronía `AGENTS.md` ↔ `CLAUDE.md` y que las skills de `.claude` lleguen como archivos reales en un clon fresco (no depender de junctions).
