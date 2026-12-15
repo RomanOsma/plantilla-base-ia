@@ -15,6 +15,7 @@
   // descomentando otro (deja solo uno activo) o borra la linea
   // para usar el modelo global de tu config de usuario.
   "model": "opencode/big-pickle",
+  "default_agent": "coordinator",
   // "model": "openrouter/anthropic/claude-sonnet-4.5",  // OpenRouter (tu clave)
   // "model": "google/gemini-2.5-flash",                 // Google AI Studio (gratis, con límites)
   //
