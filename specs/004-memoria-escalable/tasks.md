@@ -43,20 +43,36 @@ al final `.\scripts\verificar-plantilla.ps1` en verde.
     y el comprobador lo valida sin errores; tras
     congelar no se cambia nada del corpus.
 
-- [ ] **T3. Resúmenes congelados antes que preguntas.**
+- [ ] **T3. Resúmenes construidos por el agente curador y congelados antes que preguntas.**
   RF-9, RF-11, RNF-6
-  - La persona mantenedora, sin ver preguntas ni
-    respuestas esperadas, construye con la regla
-    fija: `resumenes/curada-50.md` (×50) y capas
-    (`resumen-30.md` + `indice-20.md`). Congela con
-    su `MANIFEST.txt` y anota hash antes de T4.
-  - Hecho cuando: visibles ≤50 / ≤30 / ≤20, hash
-    anotado en el acta y aún no existe `preguntas.md`.
+  - Ejecuta T3 un **agente curador en sesión nueva**
+    (contexto limpio; no el planner, que creó el
+    corpus, ni el reviewer que puntúa; sesión
+    distinta de las que responderán en T5). Solo
+    puede leer `specs/004-memoria-escalable/medida/corpus/areas/*.md`
+    y su `MANIFEST.txt`; **nunca** `corpus-esperado/`
+    ni `preguntas.md`. Aplica la regla fija del
+    plan. Produce en
+    `specs/004-memoria-escalable/medida/resumenes/`:
+    `curada-50.md` (≤50 líneas visibles, una por
+    apunte), `resumen-30.md` (≤30) y `indice-20.md`
+    (≤20, una línea por área), más su `MANIFEST.txt`
+    con SHA256. La **persona mantenedora revisa los
+    tres archivos y da el visto bueno ANTES de
+    congelar** con commit.
+  - Hecho cuando: los tres archivos existen,
+    cumplen los límites ≤50 / ≤30 / ≤20, el SHA256
+    del `MANIFEST.txt` cuadra, la persona
+    mantenedora dio el visto bueno, y `preguntas.md`
+    aún no existe.
 
 - [ ] **T4. Preguntas P1-P10 y enunciado único.**
   RF-9, RF-11
   - El reviewer formula P1-P10 en su respuesta de
-    texto sobre los objetivos ya marcados en T2; el
+    texto sobre los objetivos ya marcados en T2,
+    **solo después de T3** (los resúmenes ya están
+    congelados; el curador no formuló ni vio
+    pregunta alguna, porque aún no existían); el
     implementer lo transcribe literal. Mantenedora y
     reviewer fijan el enunciado (30 min por condición
     y máx. 3 pasos por pregunta); el implementer lo
@@ -68,8 +84,9 @@ al final `.\scripts\verificar-plantilla.ps1` en verde.
 - [ ] **T5. Dos sesiones nuevas, una por condición (implementer).**
   RF-1, RF-3, RF-4, RF-9, RF-11, RNF-6
   - Responde el implementer (no el planner, que creó
-    el corpus) en dos sesiones nuevas, una por
-    condición, con el mismo modelo y enunciado. Cada
+    el corpus, ni el agente curador de T3, en sesión
+    distinta de la suya) en dos sesiones nuevas, una
+    por condición, con el mismo modelo y enunciado. Cada
     sesión solo puede leer su carpeta `input/`:
     curada (su resumen) o capas (resumen+índice+áreas
     bajo demanda); no ve las respuestas esperadas.

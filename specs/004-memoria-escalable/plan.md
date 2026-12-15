@@ -22,13 +22,13 @@ Medida (prueba, no se hereda a proyectos nuevos):
 | `specs/004-memoria-escalable/medida/corpus/areas/*.md` | Corpus ficticio: detalle por área (mismo formato que la memoria real). |
 | `specs/004-memoria-escalable/medida/corpus/respuestas-esperadas.md` | Creado por el planner en archivo separado, apartado de las sesiones: respuesta esperada y apunte objetivo por pregunta. No lo ve quien responde (implementer); lo consulta el reviewer solo al puntuar. |
 | `specs/004-memoria-escalable/medida/corpus/MANIFEST.txt` | Creado por el planner: hash SHA256 por archivo del corpus, ordenado por ruta. La congelación se acredita con el commit que introduce corpus y manifiesto. Corpus NEUTRO para ambas condiciones (información compacta y localizable + información repartida entre áreas). |
-| `specs/004-memoria-escalable/medida/resumenes/*.md` | Resumen curado (50) y resumen de capas (30) + índice (20). |
-| `specs/004-memoria-escalable/medida/resumenes/MANIFEST.txt` | Hash SHA256 de cada resumen, antes de las preguntas. |
+| `specs/004-memoria-escalable/medida/resumenes/curada-50.md`, `resumen-30.md`, `indice-20.md` | Construidos por el agente curador en sesión nueva (contexto limpio; no el planner que creó el corpus ni el reviewer que puntúa; sesión distinta de las que responden en T5), solo leyendo `corpus/areas/*.md` y su `MANIFEST.txt` (nunca `corpus-esperado/` ni `preguntas.md`) y aplicando la regla fija de abajo. Resumen curado (≤50, una línea por apunte), resumen de capas (≤30) e índice de áreas (≤20, una línea por área). La persona mantenedora los revisa y da el visto bueno **antes** de congelarlos con commit. |
+| `specs/004-memoria-escalable/medida/resumenes/MANIFEST.txt` | Hash SHA256 de cada resumen, generado por el curador y congelado con commit tras el visto bueno de la mantenedora, antes de las preguntas. |
 | `specs/004-memoria-escalable/medida/preguntas.md` | P1-P10 formuladas por el reviewer en texto y transcritas literalmente por el implementer, tras congelar resúmenes. |
 | `specs/004-memoria-escalable/medida/sesiones/enunciado.md` | Enunciado único fijado por mantenedora y reviewer, transcrito por el implementer, con hueco para el material permitido. |
 | `specs/004-memoria-escalable/medida/sesiones/curada/input/` | Solo el resumen curado (copia entregada a esa sesión). |
 | `specs/004-memoria-escalable/medida/sesiones/capas/input/` | Solo resumen 30 + índice + áreas (copia entregada). |
-| `specs/004-memoria-escalable/medida/sesiones/*/respuestas.md` | Responde el implementer (no el planner, autor del corpus) en dos sesiones nuevas, una por condición, mismo modelo y enunciado; solo lee su `input/`, sin ver respuestas esperadas. Respuestas tal cual, pasos y traza, por sesión. |
+| `specs/004-memoria-escalable/medida/sesiones/*/respuestas.md` | Responde el implementer (no el planner, autor del corpus, ni el agente curador de T3, en sesión distinta de la suya) en dos sesiones nuevas, una por condición, mismo modelo y enunciado; solo lee su `input/`, sin ver respuestas esperadas. Respuestas tal cual, pasos y traza, por sesión. |
 | `specs/004-memoria-escalable/medida/actas/A.md` y `B.md` | Respuestas anonimizadas para puntuar a ciegas. |
 | `specs/004-memoria-escalable/medida/actas/puntuacion-A.md`, `puntuacion-B.md` | Puntuación dictada por el reviewer en su respuesta de texto (nunca escribe archivos) y transcrita literalmente por el implementer, antes de desellar. |
 | `specs/004-memoria-escalable/medida/actas/correspondencia.md` | A/B y orden al azar; sellada con hash antes de puntuar, y ese hash queda en el acta. |
@@ -115,7 +115,9 @@ abrir solo esas áreas; anotar pasos (máx. 3 por pregunta)
 responder con traza al apunte; si no está, decir: no consta
 ```
 
-Resumen curado de medida, regla fija (antes de P1-P10):
+Resumen curado de medida, regla fija (antes de P1-P10).
+La ejecuta el agente curador en sesión nueva, sin
+criterio propio; no la persona mantenedora:
 
 ```
 ordenar apuntes: decisiones vigentes, errores vigentes,
@@ -124,6 +126,64 @@ dentro de cada grupo, orden del corpus
 emitir una línea por apunte hasta 50 líneas; congelar hash
 el resumen de capas es la misma regla hasta 30 líneas
 ```
+
+Precisión ejecutable de la regla fija:
+
+- **Orden exacto** (sin saltos ni reordenar por tema):
+  1.º decisiones vigentes; 2.º errores vigentes;
+  3.º hechos vigentes; 4.º sustituidas, solo como
+  referencia breve al final. Dentro de cada grupo
+  manda el orden del corpus: primero el orden de
+  archivos de `corpus/MANIFEST.txt` (ordenado por
+  ruta) y, dentro de cada archivo, el orden de
+  aparición de los encabezados.
+- **Una línea por apunte incluido**, con este formato
+  fijo y texto literal del corpus (nada que no esté
+  en el corpus; prohibido resumir con palabras
+  nuevas, completar huecos ni añadir apuntes):
+  - Decisión vigente:
+    `- <id> — <Qué exacto>; por qué: <Por qué exacto>`
+  - Hecho vigente: `- <id> — <Qué exacto>`
+  - Error vigente:
+    `- <id> — <Qué exacto>; evitar: <Por qué exacto>`
+    (en ese campo va el «cómo evitar» del apunte).
+  - Sustituida (referencia breve, sin repetir su
+    contenido): `- <id> (sustituida) — <título exacto>;
+    manda: <id exacto de «Sustituida por»>`.
+  Se emiten en el orden fijado hasta agotar el
+  límite (50 en `curada-50.md`, 30 en
+  `resumen-30.md`) y ahí se para: no se salta a un
+  apunte posterior para rellenar huecos, no se parte
+  un apunte en dos líneas ni se juntan dos en una.
+- **`indice-20.md`**: una línea por área, sin más
+  áreas que las del corpus, con este formato fijo:
+  `- <área> — specs/004-memoria-escalable/medida/corpus/areas/<archivo>.md`
+  (la ruta exacta de su área, tal como consta en el
+  `MANIFEST.txt` del corpus).
+- **Conteo de línea visible**: línea física con texto
+  no blanco; las blancas no cuentan. Los tres
+  archivos no llevan títulos ni líneas en blanco:
+  cada línea es un apunte (`curada-50.md`,
+  `resumen-30.md`) o un área (`indice-20.md`), así
+  que líneas visibles = líneas del archivo.
+- **Enunciado que se da al curador:** «Eres el agente
+  curador en sesión nueva, con contexto limpio. No
+  eres el planner que creó el corpus, no eres el
+  reviewer que puntúa y no responderás en T5. Solo
+  puedes leer
+  `specs/004-memoria-escalable/medida/corpus/areas/*.md`
+  y su `MANIFEST.txt`. Te está prohibido leer
+  `corpus-esperado/` y `preguntas.md` (que aún no
+  existe). Aplica sin criterio propio la regla fija
+  del plan y produce en `medida/resumenes/`:
+  `curada-50.md`, `resumen-30.md`, `indice-20.md` y
+  su `MANIFEST.txt` con SHA256. No añadas nada que
+  no esté en el corpus.»
+- **Punto de control:** la persona mantenedora
+  revisa los tres archivos y su `MANIFEST.txt` y da
+  el visto bueno **antes** de congelarlos con
+  commit. Sin ese visto bueno no hay congelación y
+  no se pasa a T4.
 
 Comprobador:
 
@@ -160,9 +220,13 @@ inglés, como pide RNF-5.
   cabecera de `MEMORY.md`. Descartado tocar ambos
   archivos ahora: doble sincronía antes de la medida.
 - **Aislamiento por carpetas `input/`**: cada sesión
-  recibe solo su material permitido. Descartado confiar
-  en «no mirar el resto del repo»: el enunciado fija
-  ruta permitida y pasos; el riesgo queda declarado.
+  recibe solo su material permitido; el curador, solo
+  `corpus/areas/*.md` y su `MANIFEST.txt`, con el
+  enunciado que prohíbe `corpus-esperado/` y
+  `preguntas.md`. Descartado confiar en «no mirar el
+  resto del repo»: el enunciado fija ruta permitida y
+  pasos; el riesgo queda declarado. Es un aislamiento
+  por enunciado y carpeta permitida, no técnico.
 - **Correspondencia sellada con hash**: antes de
   puntuar se anota el SHA256 de `correspondencia.md`.
   Descartado «sobre cerrado» sin hash: no sería
@@ -233,8 +297,23 @@ Sin dependencias nuevas: solo PowerShell 5.1 y Git.
   hash del texto dictado y fecha local). El planner
   crea el corpus y el `MANIFEST.txt` (congelación
   acreditada por el commit que los introduce); el
-  implementer responde en T5 sin ver las respuestas
-  esperadas. El acta registra quién hizo qué (RF-11).
+  agente curador construye los resúmenes en T3 en
+  sesión nueva distinta de las que responden y de la
+  que puntúa, solo leyendo `corpus/areas/*.md` y su
+  `MANIFEST.txt`, y la persona mantenedora revisa y
+  aprueba antes de congelarlos; el implementer
+  responde en T5 sin ver las respuestas esperadas.
+  El acta registra quién hizo qué (RF-11).
+- **Aislamiento del curador (no técnico)**: igual que
+  en las sesiones que responden, el aislamiento del
+  curador descansa en el enunciado y en la carpeta
+  permitida (solo `corpus/areas/*.md` y su
+  `MANIFEST.txt`; prohibidos `corpus-esperado/` y
+  `preguntas.md`), no en un control técnico que le
+  impida leer el resto del repo. La garantía que
+  queda es el enunciado registrado, la sesión nueva
+  y distinta, y el visto bueno previo de la
+  mantenedora antes de congelar.
 
 ## Orden obligatorio
 
@@ -243,13 +322,19 @@ Sin dependencias nuevas: solo PowerShell 5.1 y Git.
    con `MANIFEST.txt` (SHA256 por archivo); la
    congelación se acredita con el commit que los
    introduce (T2).
-3. Resúmenes congelados con hash (T3). ¡Sin preguntas!
+3. El agente curador en sesión nueva construye los
+   resúmenes con la regla fija (T3); la persona
+   mantenedora los revisa y da el visto bueno, y solo
+   entonces se congelan con hash y commit. ¡Sin
+   preguntas! El curador no ve `preguntas.md` (aún no
+   existe) ni `corpus-esperado/`.
 4. Preguntas y enunciado: los formula el reviewer en
-   texto y los transcribe el implementer (T4).
+   texto, solo después de T3, y los transcribe el
+   implementer (T4).
 5. Dos sesiones nuevas del implementer, una por
-   condición, mismo modelo y enunciado, leyendo solo
-   su carpeta `input/` y sin ver respuestas
-   esperadas (T5).
+   condición, mismo modelo y enunciado, en sesión
+   distinta de la del curador, leyendo solo su
+   carpeta `input/` y sin ver respuestas esperadas (T5).
 6. Anonimizar y sellar la correspondencia A/B antes
    de puntuar (hash en el acta); el reviewer puntúa
    a ciegas en su respuesta de texto y el implementer

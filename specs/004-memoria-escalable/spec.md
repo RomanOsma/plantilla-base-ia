@@ -149,8 +149,8 @@ después: lo medible de arriba ya queda fijado aquí.
   paquete congelado guarda, por separado, la respuesta
   esperada de cada pregunta y el apunte objetivo que
   la responde; eso no lo ven quienes responden ni
-  quien construye los resúmenes. Se congela antes de
-  medir: se anota su hash y la fecha local
+  el agente curador en sesión nueva. Se congela
+  antes de medir: se anota su hash y la fecha local
   `AAAA-MM-DD` en el acta, o se guarda en un commit
   de la rama experimental anterior a la medida.
   Después no se añade ni se cambia nada; si aparece
@@ -158,8 +158,11 @@ después: lo medible de arriba ya queda fijado aquí.
   antes de responder.
 - **Resumen curado de medida**: resumen de máximo
   50 líneas construido desde el corpus congelado por
-  la persona que mantiene la plantilla, que no
-  responde ni puntúa y no ha visto las preguntas.
+  el agente curador en sesión nueva, distinta de
+  las que responden y puntúan y sin leer la
+  respuesta esperada ni las preguntas. La persona
+  mantenedora lo revisa y da el visto bueno antes
+  de congelarlo con hash.
   Regla fija, aplicada antes de formular pregunta
   alguna: una línea por apunte en este orden de
   prioridad —decisiones vigentes, errores vigentes,
@@ -259,8 +262,17 @@ después: lo medible de arriba ya queda fijado aquí.
 - RF-11: MIENTRAS se ejecute la medida, EL SISTEMA
   exigirá separación de papeles verificable: responde
   un agente planner o implementer, nunca el reviewer;
-  construye los resúmenes la persona mantenedora,
-  que no responde ni puntúa; puntúa el reviewer con
+  construye los resúmenes un agente curador en
+  sesión nueva, distinta de las que responden y
+  puntúan, y que no responde ni puntúa; ese agente
+  solo puede leer el corpus congelado
+  (`medida/corpus/areas/*.md` y su MANIFEST), nunca
+  `corpus-esperado/` ni `preguntas.md`, que aún no
+  existe cuando construye, y el enunciado se lo
+  prohíbe; aplica la regla fija de construcción
+  ya fijada en el plan; la persona mantenedora
+  revisa los resúmenes y da el visto bueno antes
+  de congelarlos con hash; puntúa el reviewer con
   las respuestas anonimizadas como A y B, sin saber
   qué condición es cada acta hasta haber puntuado y
   firmado ambas. La correspondencia A/B y el orden
@@ -396,10 +408,12 @@ después: lo medible de arriba ya queda fijado aquí.
    esperadas y los apuntes objetivo ya marcados,
    y anota hash o commit y fecha antes de construir
    resumen alguno. Después nadie lo cambia.
-2. **Resúmenes antes que preguntas.** La persona
-   mantenedora construye el resumen curado y el de
-   capas con la regla fija, sin ver preguntas ni
-   respuestas esperadas, y los congela con hash.
+2. **Resúmenes antes que preguntas.** El agente
+   curador en sesión nueva construye el resumen
+   curado y el de capas con la regla fija, sin
+   ver preguntas ni respuestas esperadas; la
+   persona mantenedora los revisa y les da el
+   visto bueno, y se congelan con hash.
    Solo entonces el reviewer formula P1-P10 sobre
    los apuntes objetivo ya marcados al congelar.
 3. **Las 10 preguntas.**
@@ -491,6 +505,13 @@ después: lo medible de arriba ya queda fijado aquí.
   sesiones nuevas, accesos y pasos por condición,
   correspondencia A/B abierta tras firmar, rúbrica
   y clasificación de fallos.
+- RF-11 (agente curador): sesión nueva y distinta
+  de las que responden y puntúan; lectura limitada
+  al corpus congelado
+  (`medida/corpus/areas/*.md` y su MANIFEST), sin
+  `corpus-esperado/` ni `preguntas.md`; regla fija
+  del plan aplicada; y visto bueno de la persona
+  mantenedora antes de congelar con hash.
 - RF-12: se introduce una frase secreta ficticia
   de prueba y se comprueba que no queda guardada en
   memoria ni acta y que el aviso no repite su valor.
@@ -509,9 +530,11 @@ después: lo medible de arriba ya queda fijado aquí.
 ### Resto de condiciones de cierre
 
 1. La medida se ejecutó con la separación de RF-11,
-   su veredicto quedó en el acta revisada por la
-   persona mantenedora, con las 10 respuestas de
-   cada condición y su puntuación.
+   con el agente curador en sesión nueva y el
+   visto bueno previo de la persona mantenedora;
+   su veredicto quedó en el acta revisada por esa
+   misma persona, con las 10 respuestas de cada
+   condición y su puntuación.
 2. RF-1 a RF-12 y RNF-1 a RNF-7 se cumplen según la
    verificación mínima de arriba, con textos en
    español y sin datos reales ni secretos.
