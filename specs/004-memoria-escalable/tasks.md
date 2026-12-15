@@ -25,7 +25,7 @@ al final `.\scripts\verificar-plantilla.ps1` en verde.
     exit es != 0 con motivos; contra el corregido
     es 0, y `verificar-plantilla.ps1` sigue en verde.
 
-- [ ] **T2. Corpus ficticio congelado (planner).**
+- [x] **T2. Corpus ficticio congelado (planner).**
   RF-9, RF-10, RF-11
   - El planner crea en
     `specs/004-memoria-escalable/medida/corpus/`:
