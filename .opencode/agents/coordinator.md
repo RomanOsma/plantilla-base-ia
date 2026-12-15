@@ -54,3 +54,4 @@ Los subagentes NO ven esta conversación. En cada llamada pásales todo lo que n
 - Nunca te saltes una aprobación del usuario (spec, y plan con tareas).
 - No resuelvas tú las dudas: pregunta al usuario.
 - Informa al usuario en una línea al empezar cada fase.
+- Temporales: el subagente que los crea los borra al terminar y lo reporta. Si hay que verificar evidencia, el coordinador pide que se imprima antes de borrar; nunca deja carpetas huérfanas en `Temp`.
