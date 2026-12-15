@@ -3,7 +3,8 @@
   Crea un proyecto nuevo desde esta plantilla (ritual de la seccion 3).
 .DESCRIPTION
   1) Copia la plantilla al destino SIN la carpeta .git ni node_modules
-     (ni scripts/memoria-vacia.md, que es solo la fuente en Base).
+     (ni el material solo-Base: scripts/memoria-vacia.md,
+     ejemplo-mini/ y docs/resumen-v1.2.6.md).
   2) Deja esa memoria vacia como MEMORY.md del proyecto nuevo y hace
      git init limpio y el primer commit en el destino.
   No borra ni sobrescribe nada: si el destino existe y no esta
@@ -50,7 +51,7 @@ if (-not $Nombre) { $Nombre = Split-Path -Leaf $destinoFull }
 
 Write-Host "`n==> Creando '$Nombre' en $destinoFull" -ForegroundColor Cyan
 New-Item -ItemType Directory -Force -Path $destinoFull | Out-Null
-robocopy $plantillaFull $destinoFull /E /XD .git node_modules /XF memoria-vacia.md /NFL /NDL /NJH /NJS | Out-Null
+robocopy $plantillaFull $destinoFull /E /XD .git node_modules ejemplo-mini /XF memoria-vacia.md resumen-v1.2.6.md /NFL /NDL /NJH /NJS | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "Fallo la copia de la plantilla (robocopy, codigo $LASTEXITCODE)." }
 
 # La memoria de Base no se hereda: el proyecto nuevo nace con la
@@ -79,7 +80,9 @@ Write-Host @'
 Siguiente paso:
 1) Entra en la carpeta nueva:   cd <destino>
 2) Abrela en VS Code:           code .
-3) Rellena CLAUDE.md / AGENTS.md (titulo y de que va el proyecto).
-4) Recuerda: este repo es NUEVO (sin la .git de la plantilla);
-   si quieres, crea tu remoto en GitHub y haz tu primer push.
+3) Haz la checklist Primeros 10 minutos de la cabecera
+   de LEEME-PRIMERO.txt, en orden.
+4) Corre la comprobacion de arranque desde la raiz del
+   proyecto nuevo:
+   powershell -ExecutionPolicy Bypass -File .\scripts\verificar-plantilla.ps1 -ProyectoNuevo
 '@
