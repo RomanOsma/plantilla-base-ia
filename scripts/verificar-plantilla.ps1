@@ -14,7 +14,12 @@
 .NOTES
   Uso (desde la raiz de la plantilla, en PowerShell):
     powershell -ExecutionPolicy Bypass -File .\scripts\verificar-plantilla.ps1
+  Modo proyecto nuevo ya rellenado (desde su raiz):
+    powershell -ExecutionPolicy Bypass -File .\scripts\verificar-plantilla.ps1 -ProyectoNuevo
 #>
+param(
+  [switch]$ProyectoNuevo
+)
 $ErrorActionPreference = 'Continue'
 
 $script:Failures = New-Object System.Collections.ArrayList
@@ -296,6 +301,35 @@ function Test-ActiveCopyExclusions {
   return $null
 }
 
+function Get-StartupFieldLabels {
+  $queEs = 'Qu' + [char]0xE9 + ' es:'
+  $paraQuienEs = 'Para qui' + [char]0xE9 + 'n es:'
+  $tecnologias = 'Tecnolog' + [char]0xED + 'as:'
+  return @($queEs, $paraQuienEs, $tecnologias)
+}
+
+function Test-PlaceholderLine {
+  param([string]$Line)
+  if ($null -eq $Line) { return $null }
+  if ($Line.Contains('[NOMBRE DEL PROYECTO]')) {
+    return 'titulo sin rellenar: marcador [NOMBRE DEL PROYECTO] presente'
+  }
+  $trimmedLine = $Line.Trim()
+  $fieldLine = $trimmedLine
+  if ($fieldLine.StartsWith('- ')) { $fieldLine = $fieldLine.Substring(2).TrimStart() }
+  foreach ($label in @(Get-StartupFieldLabels)) {
+    if ($fieldLine.StartsWith($label)) {
+      $value = $fieldLine.Substring($label.Length).Trim()
+      if ($value -eq '') { return ('campo sin rellenar: ' + $label) }
+    }
+  }
+  $exampleLine = '- Tests de un proyecto JavaScript (ejemplo, si aplica): `node --test`'
+  if ($trimmedLine -ceq $exampleLine) {
+    return 'linea-ejemplo de Comandos utiles sin tocar'
+  }
+  return $null
+}
+
 # --- Programa principal ---
 
 if (-not [string]::IsNullOrEmpty($PSScriptRoot)) {
@@ -521,6 +555,38 @@ if ($null -ne $exclusionFailure) {
   Add-Failure 'exclusiones' ('scripts/nuevo-proyecto.ps1: ' + $exclusionFailure)
 }
 
+# Placeholders de arranque: solo en modo proyecto nuevo.
+if ($ProyectoNuevo) {
+  $startupTargets = @(
+    [pscustomobject]@{ Name = 'AGENTS.md'; Path = $agentsPath; IsInstructions = $true },
+    [pscustomobject]@{ Name = 'CLAUDE.md'; Path = $claudePath; IsInstructions = $true },
+    [pscustomobject]@{ Name = 'MEMORY.md'; Path = (Join-Path $root 'MEMORY.md'); IsInstructions = $false }
+  )
+  foreach ($target in $startupTargets) {
+    if (-not (Test-Path -LiteralPath $target.Path)) {
+      Add-Failure 'proyecto-nuevo' ($target.Name + ': falta el archivo')
+      continue
+    }
+    $targetLines = @(Get-Content -LiteralPath $target.Path -Encoding UTF8 -ErrorAction SilentlyContinue)
+    if ($targetLines.Count -eq 0) {
+      Add-Failure 'proyecto-nuevo' ($target.Name + ': titulo sin rellenar (archivo vacio)')
+      continue
+    }
+    $titleFailure = Test-PlaceholderLine $targetLines[0]
+    if ($null -ne $titleFailure -and $titleFailure.StartsWith('titulo')) {
+      Add-Failure 'proyecto-nuevo' ($target.Name + ': ' + $titleFailure)
+    }
+    if ($target.IsInstructions) {
+      foreach ($targetLine in $targetLines) {
+        $lineFailure = Test-PlaceholderLine $targetLine
+        if ($null -ne $lineFailure -and ($lineFailure.StartsWith('campo') -or $lineFailure.StartsWith('linea-ejemplo'))) {
+          Add-Failure 'proyecto-nuevo' ($target.Name + ': ' + $lineFailure)
+        }
+      }
+    }
+  }
+}
+
 # Resumen por chequeo y detalle acumulado.
 Write-Host ''
 $checkLabels = @(
@@ -536,6 +602,9 @@ $checkLabels = @(
   [pscustomobject]@{ Kind = 'cabecera'; Label = 'Cabecera Primeros 10 minutos antes del indice' },
   [pscustomobject]@{ Kind = 'exclusiones'; Label = 'Exclusiones solo-Base en la copia' }
 )
+if ($ProyectoNuevo) {
+  $checkLabels += [pscustomobject]@{ Kind = 'proyecto-nuevo'; Label = 'Placeholders de arranque en proyecto nuevo' }
+}
 foreach ($check in $checkLabels) {
   $checkFailures = @($script:Failures | Where-Object { $_.Kind -eq $check.Kind })
   if ($checkFailures.Count -eq 0) {
