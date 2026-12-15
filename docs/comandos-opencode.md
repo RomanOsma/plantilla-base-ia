@@ -34,3 +34,5 @@ Definidos en `.opencode/commands/` — funcionan en cualquier proyecto copiado d
 ## Truco rápido
 
 Si un modelo te corta por límite (p. ej. la capa gratuita de Google), no cierres nada: escribe `/models`, cambia a otro proveedor y sigue trabajando.
+
+Para cambiar de agente: `Ctrl+X` y luego `A`, o `/agents`; `Shift+Tab` rota al siguiente. La plantilla abre con `coordinator` (solo lectura) y, para tocar archivos a mano, se cambia a `build`.
