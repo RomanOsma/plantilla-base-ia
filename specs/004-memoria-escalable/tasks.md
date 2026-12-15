@@ -6,7 +6,7 @@ adopción (T8). `main` no se toca. Una tarea por vez:
 tests primero en rojo donde aplica, luego verde, y
 al final `.\scripts\verificar-plantilla.ps1` en verde.
 
-- [ ] **T1. Comprobador de capas en PowerShell puro.**
+- [x] **T1. Comprobador de capas en PowerShell puro.**
   RF-1, RF-2, RF-5, RF-6, RF-12, RNF-6
   - Crea solo `medida/tools/check-layered-memory.ps1`
     (sin Pester ni `*.Tests.ps1`): sale con código 0
