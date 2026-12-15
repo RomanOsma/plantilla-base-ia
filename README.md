@@ -6,12 +6,14 @@ Esqueleto completo y copiable para empezar cualquier proyecto programando con ay
 
 ## Empieza en 3 minutos
 
+**Primer paso:** cuando ya tengas tu carpeta creada y abierta, sigue en orden la lista «Primeros 10 minutos» de la cabecera de [`LEEME-PRIMERO.txt`](LEEME-PRIMERO.txt).
+
 1. Crea tu proyecto con `scripts/nuevo-proyecto.ps1 -Destino D:\proyectos\mi-proyecto` (copia la plantilla sin `.git` ni `node_modules`, hace `git init` y el primer commit), o copia esta carpeta entera y renómbrala. **Importante si copiaste desde un clon:** borra la carpeta `.git` de la copia antes de tu primer commit (trae el historial y el remoto de la plantilla; si descargaste el ZIP no existe); el manual (sección 3) lo explica.
 2. Ábrela en VS Code (o en OpenCode) y rellena en `CLAUDE.md` / `AGENTS.md` de qué va tu proyecto (2-4 líneas).
 3. Crea las claves de tu proyecto: copia `.env.example` como `.env.local` o usa `scripts/pedir-clave.ps1`.
 
 El manual completo, paso a paso y con el porqué de cada archivo, está en [`LEEME-PRIMERO.txt`](LEEME-PRIMERO.txt).
-Resumen legible de la auditoría que dio lugar a la v1.2.6: [`docs/resumen-v1.2.6.md`](docs/resumen-v1.2.6.md).
+Material solo-Base: `ejemplo-mini/` es un ejemplo didáctico de la carpeta maestra y no se copia a tu proyecto.
 
 ## Sin gastar un euro (rutas gratuitas)
 

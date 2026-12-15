@@ -12,6 +12,47 @@ Orientación: esta plantilla está orientada a Windows con
 PowerShell. Sus scripts (.ps1, robocopy) y sus pasos
 asumen Windows: no la esperes multiplataforma.
 
+Primeros 10 minutos (en orden):
+
+1) Abre esta carpeta en VS Code y, si quieres, una terminal
+   (ventana para escribir comandos) dentro de ella.
+2) Pon el nombre de tu proyecto en los títulos de
+   `AGENTS.md`, `CLAUDE.md` y `MEMORY.md`.
+3) Rellena «De qué va este proyecto» (qué es, para quién es
+   y tecnologías) igual en `AGENTS.md` y `CLAUDE.md`.
+4) En «Comandos útiles» de ambos archivos: deja el
+   verificador y `comprobar-entorno.ps1`, y borra la línea
+   de ejemplo si aún no tienes tests o cámbiala por tu
+   comando real.
+5) Crea tus claves solo si las necesitas: copia
+   `.env.example` como `.env.local` o usa el script
+   `pedir-clave.ps1`.
+6) Puedes ignorar por ahora (no hace falta borrarlos): el
+   changelog, las specs heredadas `specs/001-…` y
+   `specs/002-…` (son historia de la plantilla; tu primera
+   spec va en el siguiente número libre, normalmente la
+   `003`) y el material solo-Base `ejemplo-mini/` y
+   `docs/resumen-v1.2.6.md` (si copiaste la carpeta a mano,
+   bórralos de tu copia; con el script de creación ni
+   siquiera llegan). El script ya hizo tu primer commit.
+7) Corre la comprobación de arranque desde la raíz del
+   proyecto:
+   `powershell -ExecutionPolicy Bypass -File .\scripts\verificar-plantilla.ps1 -ProyectoNuevo`
+8) Tu primera spec: copia `specs/000-plantilla/` a
+   `specs/003-<tu-cosa>/` (siguiente número libre, sin
+   reutilizar los que ya trae la plantilla con historia) y
+   pide al agente tu primera tarea.
+
+Palabras de esta lista, en una frase:
+- spec: la ficha corta de qué quieres construir y qué debe cumplir.
+- tarea: un paso pequeño y concreto dentro de una spec, para hacerlo de una vez.
+- script: un archivo de instrucciones para que el ordenador haga unos pasos por ti.
+- terminal: la ventana donde escribes comandos dentro de la carpeta del proyecto.
+- «Comandos útiles»: la sección de `AGENTS.md` y `CLAUDE.md` con los comandos que este proyecto debe usar, como sus tests.
+- changelog: el archivo `CHANGELOG.md` donde se anota qué cambió en cada versión publicada.
+- molde: la carpeta `specs/000-plantilla/`, ya preparada para copiarla y rellenarla como una spec.
+- commit: guardar una foto del proyecto tal como está en ese momento, con un mensaje de qué cambió.
+
 Índice:
 1) LA IDEA CLAVE: DOS NIVELES DE CONFIGURACIÓN
 2) LO QUE YA ESTÁ HECHO UNA VEZ Y NO HAY QUE REPETIR
@@ -107,17 +148,11 @@ En el día a día, nada de esto se toca por proyecto.
    - En VS Code: menú Terminal > Nueva terminal.
    - En el Explorador de archivos: entra en la carpeta, clic
      derecho > «Abrir en Terminal» (o «Abrir con PowerShell»).
-3) Rellena CLAUDE.md y AGENTS.md: título y 2-4 líneas sobre
-   de qué va el proyecto. (Ya traen tus reglas: español,
-   explicar antes de hacer, confirmar antes de cambiar...)
-4) Crea las claves de TU proyecto:
-   - Copia .env.example como .env.local y rellena los valores, o
-   - Usa el script genérico:
-       .\scripts\pedir-clave.ps1
-       .\scripts\pedir-clave.ps1 -Nombre GEMINI_API_KEY -Extra 'GEMINI_MODEL=gemini-3.8-flash'
-   Después reinicia el servidor de desarrollo (Ctrl+C y arrancar
-   de nuevo) para que lea el .env.local actualizado.
-5) OJO con Git al copiar: si copiaste la carpeta desde un clon,
+3) Sigue en orden la lista «Primeros 10 minutos» de la
+   cabecera de este manual (tras la declaración de
+   Windows): es la única lista de arranque y no hay que
+   repetir aquí sus pasos.
+4) OJO con Git al copiar: si copiaste la carpeta desde un clon,
    la copia trae la carpeta .git de la plantilla (si descargaste
    el ZIP desde GitHub no hay carpeta .git y este aviso no te
    aplica). Esa .git trae su historial, sus etiquetas
