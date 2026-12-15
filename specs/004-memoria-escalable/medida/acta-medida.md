@@ -34,7 +34,7 @@ Fallos graves B: P7=no, P8=no
 - Totales dictados: A = 10, B = 6. Fallos graves: ninguno en A ni en B.
 - Firma del reviewer: FIRMADO: puntuación de A y B completada y firmada a ciegas, sin conocer la correspondencia.
 ## T7 — Desellado, clasificación de fallos y veredicto
-- Estado: pendiente del visto bueno de la persona mantenedora.
+- Estado: cerrada con visto bueno de la persona mantenedora.
 - Correspondencia abierta tras firmar y transcribir las puntuaciones: A = capas, B = curada. Orden de ejecución: 1º curada, 2º capas.
 - Sello verificado: coincide con a3082dc1ead615b33bfb93f631b7398141436bf5220bfd21e3e8dcf442a47481 (SHA256 de actas/correspondencia.md recalculado sin abrirla).
 ### Clasificación de fallos de capas (dictada por el reviewer, literal)
@@ -51,3 +51,4 @@ Fallos graves B: P7=no, P8=no
 - Comando ejecutado: powershell -ExecutionPolicy Bypass -File .\specs\004-memoria-escalable\medida\tools\check-layered-memory.ps1 -Path .\specs\004-memoria-escalable\medida\tools\ejemplos\correcto -Hoy 2026-12-15 -ScoresCapas 1,1,1,1,1,1,1,1,1,1 -ScoresCurada 1,0,0,0.5,0,1,0.5,1,1,1 -RnfOk
 - Salida literal del script: Totales de medida: capas 10.0, curada 6.0, diferencia neta 4.0; Resultado: sin fallos; exit 0
 - Interpretación registrada: con RNF-1 y RNF-6 cumplidos, «adoptar» si capas ≥ 8,0, diferencia neta ≥ 2,0 y sin fallos graves; adopción final condicionada a confirmar RNF-2 en T10. Búsqueda semántica: no procede (0 casos).
+- Visto bueno de la mantenedora: dado el 2026-12-15; veredicto registrado «adoptar», condicionado a confirmar RNF-2 en T10.
