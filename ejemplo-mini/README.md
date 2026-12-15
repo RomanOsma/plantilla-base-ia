@@ -14,3 +14,4 @@ Sirve para ver el flujo SDD entero en pequeño, ya relleno y en verde: una pági
   ```
 
   Debe terminar con código 0 y **1 prueba superada**, con las tres afirmaciones: con nombre, sin nombre y solo espacios.
+  Si `node` no se reconoce, instala Node.js (>=18) siguiendo la sección 2 del manual, «LO QUE YA ESTÁ HECHO UNA VEZ Y NO HAY QUE REPETIR» (`../LEEME-PRIMERO.txt`).

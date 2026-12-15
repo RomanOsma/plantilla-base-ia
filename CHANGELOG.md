@@ -3,6 +3,34 @@
 Registro de cambios de las versiones etiquetadas de la
 plantilla, en orden descendente.
 
+## v1.2.7 — 2026-12-15
+
+### Añadido
+
+- Checklist «Primeros 10 minutos» en la cabecera del manual
+  (única lista de arranque) y ejemplo mini completo en
+  `ejemplo-mini/` (solo-Base; no viaja al proyecto nuevo).
+- Modo `-ProyectoNuevo` del verificador: nombra cada
+  placeholder de arranque que quede (títulos, campos y
+  línea-ejemplo) con código 1; en verde con código 0 tras
+  rellenar siguiendo la checklist.
+
+### Cambiado
+
+- §3 del manual subordinada a la checklist (solo remisión
+  y advertencia git de la copia manual) y README enlazando
+  la checklist primero, sin enlazar `docs/resumen-v1.2.6.md`
+  (el archivo sigue en `docs/` de Base).
+- `nuevo-proyecto.ps1` excluye además `ejemplo-mini/` y
+  `docs/resumen-v1.2.6.md`, y su aviso final remite a la
+  checklist con el comando literal `-ProyectoNuevo`.
+- Verificador en modo por defecto con tres chequeos
+  nuevos: «Comandos útiles» idénticos en ambos archivos,
+  título de la checklist antes del índice y exclusiones
+  en la línea activa de robocopy.
+- Memoria de cierre de la 002 en `MEMORY.md` (estado y
+  backlog restante para una posible 003).
+
 ## v1.2.6 — 2026-12-14
 
 ### Añadido

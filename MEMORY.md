@@ -7,9 +7,9 @@ sesiones NO existe si no se escribe.
 
 ## Estado actual
 
-- Base v1.2.6 publicada + spec 002 implementada en local:
-  T1-T6 verificados (RF-1-RF-6), sin push ni etiqueta;
-  pendiente aprobación para publicar (p. ej. v1.2.7).
+- Base v1.2.7 publicada (spec 002): T1-T6 verificados
+  (RF-1-RF-6) y validados; verificación RF-17 cerrada en
+  el punto de parada antes del push, repo publicado.
 - Memoria vacía activa desde T8: el proyecto nuevo recibe
   `scripts/memoria-vacia.md` como su `MEMORY.md`, no esta.
 
