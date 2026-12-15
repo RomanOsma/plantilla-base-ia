@@ -96,7 +96,7 @@ al final `.\scripts\verificar-plantilla.ps1` en verde.
     sin fuentes externas ni respuesta esperada, y
     el acta muestra que no se vieron entre sí.
 
-- [ ] **T6. Anonimizar A/B y puntuar a ciegas.**
+- [x] **T6. Anonimizar A/B y puntuar a ciegas.**
   RF-9, RF-10, RF-11
   - La mantenedora anonimiza como A y B (orden al
     azar), normaliza trazas y sella la
