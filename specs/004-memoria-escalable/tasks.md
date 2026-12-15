@@ -66,7 +66,7 @@ al final `.\scripts\verificar-plantilla.ps1` en verde.
     mantenedora dio el visto bueno, y `preguntas.md`
     aún no existe.
 
-- [ ] **T4. Preguntas P1-P10 y enunciado único.**
+- [x] **T4. Preguntas P1-P10 y enunciado único.**
   RF-9, RF-11
   - El reviewer formula P1-P10 en su respuesta de
     texto sobre los objetivos ya marcados en T2,
