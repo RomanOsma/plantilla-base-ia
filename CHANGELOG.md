@@ -3,6 +3,45 @@
 Registro de cambios de las versiones etiquetadas de la
 plantilla, en orden descendente.
 
+## v1.2.8 — 2026-12-15
+
+### Añadido
+
+- Numeración canónica «siguiente número libre» con la
+  foto 001/002/003 marcada como foto (no como carpeta a
+  crear) en checklist, §4 del manual, `specs/README.md`
+  y los tres moldes de `specs/000-plantilla/`.
+- Ocho peticiones de fase copiables para Claude Code y
+  VS Code con Claude en la §4 del manual (spec, clarify,
+  plan, tasks, implement, validate, estado y cambio,
+  con la skill `sdd` y parada en aprobación; sin fase
+  constitution).
+- Nota única «MCP en rojo al empezar (puede no
+  bloquear)» en la sección 7: comprobar-entorno → Node
+  para `npx`/`npm` → rojos que no bloquean → seguir.
+- Guía del token de GitHub en la sección 4: llave
+  fine-grained de solo lectura (1 año, todos los
+  repositorios), variable de usuario por la GUI de
+  Windows, reapertura de terminal/OpenCode/VS Code y
+  verificación con `opencode mcp list` sin mostrarlo.
+- Modo `-ProyectoNuevo` ampliado: títulos heredados
+  de `docs/constitution.md` y del `README.md` por
+  línea exacta (13 placeholders sin rellenar) y aviso
+  `data/` solo con archivos y la entrada activa.
+
+### Cambiado
+
+- Ruta única recomendada al empezar (OpenCode gratis
+  con `coordinator`; el resto, referencia) al frente
+  de la checklist y de las rutas en §4, y promesa de
+  tiempo honesta en la introducción del manual.
+- `specs/README.md` y `CLAUDE.md` honestos por editor:
+  cada `/sdd-*` calificado «En OpenCode» o remitido a
+  las fases en texto, skills de Claude en
+  `.claude/skills/` y su MCP sobre `.mcp.json`.
+- Memoria de cierre de la 003 en `MEMORY.md` (estado
+  en local y backlog restante sin numerar).
+
 ## v1.2.7 — 2026-12-15
 
 ### Añadido
