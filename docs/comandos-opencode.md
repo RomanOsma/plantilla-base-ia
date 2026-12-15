@@ -11,7 +11,7 @@ Los comandos que más vas a usar dentro de OpenCode, explicados en una línea. F
 | `/models` | Cambia de modelo en caliente: OpenRouter, Google o los gratuitos de OpenCode. |
 | `/mcps` | Lista los servidores MCP (los de `opencode.json`) y los conecta la primera vez. |
 | `/init` | Genera un `AGENTS.md` analizando el proyecto (punto de partida: luego se edita a mano). |
-| `/agents` o `Shift+TAB` | Cambia de agente: entre Build (programa) y Plan (solo planifica). Con `Ctrl+X` y luego `A` abres el selector de agentes. |
+| `/agents` o `Shift+TAB` | Cambia de agente (rota al siguiente). Con `Ctrl+X` y luego `A` abres el selector completo. |
 | `/new` | Empieza una conversación nueva. |
 | `/sessions` | Gestiona sesiones: retoma una conversación anterior. |
 | `/status` | Estado de la sesión actual (modelo activo, etc.). |
