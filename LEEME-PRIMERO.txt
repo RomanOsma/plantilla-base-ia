@@ -30,6 +30,7 @@ Ruta recomendada para empezar: OpenCode gratis con coordinator (lo demás es ref
 5) Crea tus claves solo si las necesitas: copia
    `.env.example` como `.env.local` o usa el script
    `pedir-clave.ps1`.
+   Si quieres el MCP de GitHub (opcional), sigue la guía de la llave en la sección 4: va en la variable de usuario de Windows; solo en `.env.local` no basta.
 6) Puedes ignorar por ahora (no hace falta borrarlos): el
    changelog, las specs heredadas `specs/001-…` y
    `specs/002-…` (son historia de la plantilla; tu primera
@@ -376,6 +377,34 @@ Para las claves de cada proyecto:
   scripts/pedir-clave.ps1) y solo llegaría a OpenCode si
   alguien lo carga en su entorno antes de lanzarlo:
   escribir el valor solo en .env.local NO basta.
+  Guía para crear la llave de GitHub (solo si quieres ese MCP):
+  1. Crea tu llave en GitHub, token *fine-grained* (solo si
+     quieres el MCP de GitHub): abre
+     `https://github.com/settings/personal-access-tokens/new`,
+     ponle un nombre que reconozcas (p. ej. `opencode-mcp`),
+     caducidad de 1 año (apúntate renovarlo al año), propietario
+     tu cuenta, acceso a **todos los repositorios** y permisos
+     de solo lectura: Metadata, Contents, Issues y Pull
+     requests. Nada de administración, workflows, secretos ni
+     escritura. Pulsa crear y copia el token en ese momento:
+     GitHub lo enseña una sola vez. Todos los repos porque al
+     empezar puedes no tener aún ningún remoto creado, y ya
+     creado te sirve sin rehacerlo; el riesgo lo acotan la
+     caducidad de 1 año y que no puede escribir nada.
+  2. Ponlo en Windows: busca «variables de entorno» y abre el
+     editor de variables de entorno; en «Variables de usuario»,
+     Nueva: nombre `GITHUB_PERSONAL_ACCESS_TOKEN` y valor el
+     token que copiaste (solo en ese campo). Acepta todo.
+  3. Cierra las terminales, OpenCode y VS Code que tengas
+     abiertos —también la terminal integrada de un VS Code
+     abierto antes— y vuelve a abrirlos: la variable nueva solo
+     la ven los procesos nuevos.
+  4. Verifica desde la raíz del proyecto con
+     `opencode mcp list`: `github` debe aparecer sin error de
+     conexión y el token no debe salir en la salida. Si no
+     conecta, revisa que la variable sea de USUARIO, esté bien
+     escrita y hayas reabierto todo; no lo pegues en
+     `.env.local` como vía para este MCP.
 - .gitignore — protege .env.local y la configuración
   personal para que nunca suban a GitHub.
 - .gitattributes — fuerza saltos de línea LF en cualquier
