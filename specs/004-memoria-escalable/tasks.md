@@ -112,7 +112,7 @@ al final `.\scripts\verificar-plantilla.ps1` en verde.
     local) es anterior a abrir la correspondencia y
     ambos hashes coinciden.
 
-- [ ] **T7. Desellar, clasificar fallos y veredicto.**
+- [x] **T7. Desellar, clasificar fallos y veredicto.**
   RF-10, RF-11
   - Se abre la correspondencia (hash comprobado).
     El reviewer dicta en su respuesta de texto la
