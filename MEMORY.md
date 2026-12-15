@@ -29,17 +29,18 @@ sesiones NO existe si no se escribe.
 
 ## Aprendizajes y errores a evitar
 
-- En Windows, guarda los `.md` en UTF-8 **sin BOM**: con BOM
-  (p. ej. `Set-Content -Encoding UTF8` en PowerShell 5.1) el
-  frontmatter `---` deja de reconocerse y los comandos
-  `/feature` y `/sdd-*` no aparecen en OpenCode.
-- Los `.ps1` van en ASCII sin BOM por la misma lectura
-  ANSI de PS 5.1; los `.md` sí llevan acentos en UTF-8
-  sin BOM.
+- En Windows, guarda los `.md` en UTF-8 **sin BOM**: con BOM (p. ej.
+  `Set-Content -Encoding UTF8` en PowerShell 5.1) el frontmatter `---`
+  deja de reconocerse y `/feature` y `/sdd-*` no aparecen en OpenCode.
+- Los `.ps1` van en ASCII sin BOM por la misma lectura ANSI de PS 5.1;
+  los `.md` sí llevan acentos en UTF-8 sin BOM.
 - `Get-ChildItem -Recurse` no sigue las junctions de
   `.claude/skills` (handoff/prototype/to-spec apuntan a
   `.agents/skills`): para comparar skills usa
   `[IO.Directory]::GetFiles`, como hace el verificador.
+- Permisos por agente: un `deny` de `shell` oculta la herramienta aunque haya un `ask` más específico antes
+  (comprobado en sesión nueva): que el coordinator ejecute algo exige quitar el `deny`; reordenar no sirve.
+  `automation.create` sí puede lanzar comandos de shell saltándose ese `deny`; se deja abierto a propósito.
 
 ## Próximos pasos
 
