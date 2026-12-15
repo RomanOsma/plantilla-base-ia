@@ -44,7 +44,7 @@ Memoria real en capas (solo si el veredicto es adoptar):
 | `memory/index.md` | Índice de áreas: máx. 20 líneas visibles no vacías. |
 | `memory/areas/product.md` | Detalle del área producto. |
 | `memory/areas/technical.md` | Detalle del área técnica. |
-| `memory/areas/known-errors.md` | Detalle del área errores conocidos. |
+| `memory/areas/errors.md` | Detalle del área errores conocidos. |
 | `memory/areas/process.md` | Detalle del área proceso general. |
 | `memory/archive/MEMORY-pre-capas.md` | Resumen antiguo archivado, solo con visto bueno. |
 

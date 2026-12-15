@@ -5,6 +5,7 @@ Origen: `MEMORY.md` de la raíz (50 líneas), leído el 2026-12-15
 Estado: **CLASIFICADO por la mantenedora el 2026-12-15**.
 - M-01: vigente en detalle, fuera del Estado actual del resumen (entrada process-001 vigente en el detalle; el Estado actual del resumen refleja la rama 004).
 - M-12: vigente, ambas pendientes (sincronía completa AGENTS↔CLAUDE y skills como archivos reales en clon fresco sin junctions), solo en el resumen.
+- Área de errores renombrada de known-errors a errors el 2026-12-16 porque el comprobador exige ids <area>-NNN sin guion en el área.
 
 Cómo leerlo: M-01 a M-13 siguen el orden de las 13 viñetas del
 origen. M-00 es la cabecera de líneas 1-6, tratada aparte. Ningún
@@ -158,8 +159,8 @@ no se inventa nada.
 - Clasificación propuesta: **vigente** — error conocido con
   síntoma y causa claros; sigue aplicando en Windows.
 - Destino propuesto: resumen inicial y
-  `memory/areas/known-errors.md` como `known-errors-001`.
-- Entrada si va a área (`known-errors-001`): Tipo: error |
+  `memory/areas/errors.md` como `errors-001`.
+- Entrada si va a área (`errors-001`): Tipo: error |
   Estado: vigente | Fecha: 2026-12-15 (registro de la migración) |
   Qué: Guardar un `.md` con BOM en Windows (p. ej. con
   `Set-Content -Encoding UTF8` en PowerShell 5.1) hace que el
@@ -178,8 +179,8 @@ no se inventa nada.
 - Clasificación propuesta: **vigente** — es la otra cara de M-06
   y sigue mandando para cualquier script nuevo.
 - Destino propuesto: resumen inicial y
-  `memory/areas/known-errors.md` como `known-errors-002`.
-- Entrada si va a área (`known-errors-002`): Tipo: error |
+  `memory/areas/errors.md` como `errors-002`.
+- Entrada si va a área (`errors-002`): Tipo: error |
   Estado: vigente | Fecha: 2026-12-15 (registro de la migración) |
   Qué: Los `.ps1` van en ASCII sin BOM por la lectura ANSI de
   PowerShell 5.1; los `.md` sí llevan acentos en UTF-8 sin BOM |
@@ -197,8 +198,8 @@ no se inventa nada.
 - Clasificación propuesta: **vigente** — el verificador sigue
   usando esa vía y el riesgo (junctions) sigue existiendo.
 - Destino propuesto: resumen inicial y
-  `memory/areas/known-errors.md` como `known-errors-003`.
-- Entrada si va a área (`known-errors-003`): Tipo: error |
+  `memory/areas/errors.md` como `errors-003`.
+- Entrada si va a área (`errors-003`): Tipo: error |
   Estado: vigente | Fecha: 2026-12-15 (registro de la migración) |
   Qué: `Get-ChildItem -Recurse` no sigue las junctions de
   `.claude/skills` (handoff/prototype/to-spec apuntan a
@@ -220,8 +221,8 @@ no se inventa nada.
   permisos actual de los agentes, incluida la excepción a
   propósito de `automation.create`.
 - Destino propuesto: resumen inicial y
-  `memory/areas/known-errors.md` como `known-errors-004`.
-- Entrada si va a área (`known-errors-004`): Tipo: error |
+  `memory/areas/errors.md` como `errors-004`.
+- Entrada si va a área (`errors-004`): Tipo: error |
   Estado: vigente | Fecha: 2026-12-15 (registro de la migración) |
   Qué: `deny` general + `allow` con un recurso concreto sí
   funciona (el planner escribe en `specs/**` así); `ask` con un
@@ -302,7 +303,7 @@ Entradas por área propuestas (solo si el contenido lo justifica):
 |---|---|---|
 | process | `memory/areas/process.md` | 2 (`process-001`, `process-002`) |
 | technical | `memory/areas/technical.md` | 3 (`technical-001` a `technical-003`) |
-| known-errors | `memory/areas/known-errors.md` | 4 (`known-errors-001` a `known-errors-004`) |
+| errors | `memory/areas/errors.md` | 4 (`errors-001` a `errors-004`) |
 | product | — | 0: ningún apunte trata de producto; no se crea el área |
 
 Estimación de líneas visibles del futuro contexto inicial:
@@ -314,7 +315,7 @@ Estimación de líneas visibles del futuro contexto inicial:
   «Errores» + 4 errores + 1 encabezado «Próximos pasos» + 4
   pasos) ≤ 30.
 - Índice de áreas (`memory/index.md`): 4 líneas (1 título + 1
-  por área: process, technical, known-errors) ≤ 20.
+  por área: process, technical, errors) ≤ 20.
 - Total inicial estimado: ~25 líneas ≤ 50. Recuento a rehacer
   con el comprobador en T8, sobre los archivos ya migrados.
 
