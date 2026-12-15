@@ -6,8 +6,11 @@
   codigo 0 solo si no hay fallos. Chequeos: sintaxis de los
   scripts .ps1 de la carpeta scripts, JSON estricto, JSONC,
   frontmatter de agentes y comandos, sincronia de skills,
-  ausencia de BOM, ausencia de secretos reales y scripts
-  nombrados en la documentacion publica.
+  ausencia de BOM, ausencia de secretos reales, scripts
+  nombrados en la documentacion publica y chequeos de
+  arranque: Comandos utiles identicos entre AGENTS.md y
+  CLAUDE.md, titulo de la checklist antes del indice y
+  exclusiones solo-Base en la linea activa de robocopy.
 .NOTES
   Uso (desde la raiz de la plantilla, en PowerShell):
     powershell -ExecutionPolicy Bypass -File .\scripts\verificar-plantilla.ps1
@@ -224,6 +227,75 @@ function Get-SkillDivergences {
   return $result.ToArray()
 }
 
+function Get-SectionBody {
+  param([string[]]$Lines, [string]$StartPattern)
+  $body = New-Object System.Collections.ArrayList
+  if ($null -eq $Lines) { return $body.ToArray() }
+  $inSection = $false
+  foreach ($line in $Lines) {
+    if (-not $inSection) {
+      if ($line -match $StartPattern) { $inSection = $true }
+      continue
+    }
+    if ($line -match '^\s*##\s') { break }
+    [void]$body.Add($line.TrimEnd())
+  }
+  while ($body.Count -gt 0 -and [string]::IsNullOrWhiteSpace([string]$body[$body.Count - 1])) {
+    $body.RemoveAt($body.Count - 1)
+  }
+  return $body.ToArray()
+}
+
+function Test-ChecklistHeader {
+  param([string[]]$Lines)
+  if ($null -eq $Lines -or $Lines.Length -eq 0) { return 'sin lineas de cabecera en LEEME-PRIMERO.txt' }
+  $indexPos = -1
+  for ($i = 0; $i -lt $Lines.Length; $i++) {
+    if ($Lines[$i].Contains('ndice:')) { $indexPos = $i; break }
+  }
+  if ($indexPos -lt 0) { return 'sin linea de indice en LEEME-PRIMERO.txt' }
+  for ($i = 0; $i -lt $indexPos; $i++) {
+    if ($Lines[$i].Contains('Primeros 10 minutos')) { return $null }
+  }
+  return 'titulo Primeros 10 minutos ausente antes del indice'
+}
+
+function Test-ActiveCopyExclusions {
+  param([string[]]$Lines)
+  if ($null -eq $Lines) { return 'sin lineas en scripts/nuevo-proyecto.ps1' }
+  $activeLine = $null
+  foreach ($line in $Lines) {
+    $trimmedLine = $line.TrimStart()
+    if ($trimmedLine.StartsWith('#')) { continue }
+    if ($trimmedLine.StartsWith('robocopy ')) { $activeLine = $trimmedLine; break }
+  }
+  if ($null -eq $activeLine) { return 'sin linea activa de robocopy en scripts/nuevo-proyecto.ps1' }
+  $tokens = @($activeLine -split '\s+' | Where-Object { $_ -ne '' })
+  $xdPos = [Array]::IndexOf($tokens, '/XD')
+  $xfPos = [Array]::IndexOf($tokens, '/XF')
+  $xdGroup = @()
+  if ($xdPos -ge 0) {
+    for ($i = $xdPos + 1; $i -lt $tokens.Count; $i++) {
+      if ($tokens[$i].StartsWith('/')) { break }
+      $xdGroup += $tokens[$i]
+    }
+  }
+  $xfGroup = @()
+  if ($xfPos -ge 0) {
+    for ($i = $xfPos + 1; $i -lt $tokens.Count; $i++) {
+      if ($tokens[$i].StartsWith('/')) { break }
+      $xfGroup += $tokens[$i]
+    }
+  }
+  $missing = New-Object System.Collections.ArrayList
+  if ($xdGroup -notcontains 'ejemplo-mini') { [void]$missing.Add('ejemplo-mini tras /XD') }
+  if ($xfGroup -notcontains 'resumen-v1.2.6.md') { [void]$missing.Add('resumen-v1.2.6.md tras /XF') }
+  if ($missing.Count -gt 0) {
+    return 'falta exclusion en la linea activa de robocopy: ' + ($missing.ToArray() -join ', ')
+  }
+  return $null
+}
+
 # --- Programa principal ---
 
 if (-not [string]::IsNullOrEmpty($PSScriptRoot)) {
@@ -407,6 +479,48 @@ foreach ($scriptFile in $scriptFiles) {
   }
 }
 
+# Arranque: Comandos utiles identicos, cabecera del manual y exclusiones de la copia.
+$agentsPath = Join-Path $root 'AGENTS.md'
+$claudePath = Join-Path $root 'CLAUDE.md'
+$agentsLines = @()
+if (Test-Path -LiteralPath $agentsPath) {
+  $agentsLines = @(Get-Content -LiteralPath $agentsPath -Encoding UTF8 -ErrorAction SilentlyContinue)
+}
+$claudeLines = @()
+if (Test-Path -LiteralPath $claudePath) {
+  $claudeLines = @(Get-Content -LiteralPath $claudePath -Encoding UTF8 -ErrorAction SilentlyContinue)
+}
+$agentsBody = @(Get-SectionBody $agentsLines '^\s*##\s+Comandos')
+$claudeBody = @(Get-SectionBody $claudeLines '^\s*##\s+Comandos')
+if ($agentsBody.Count -eq 0) {
+  Add-Failure 'comandos-utiles' 'falta la seccion Comandos utiles en AGENTS.md'
+}
+if ($claudeBody.Count -eq 0) {
+  Add-Failure 'comandos-utiles' 'falta la seccion Comandos utiles en CLAUDE.md'
+}
+if ($agentsBody.Count -gt 0 -and $claudeBody.Count -gt 0 -and (($agentsBody -join "`n") -cne ($claudeBody -join "`n"))) {
+  Add-Failure 'comandos-utiles' 'la seccion Comandos utiles difiere entre AGENTS.md y CLAUDE.md'
+}
+
+$leemeLines = @()
+if (-not [string]::IsNullOrEmpty($manualText)) {
+  $leemeLines = @($manualText -split "\r?\n")
+}
+$headerFailure = Test-ChecklistHeader $leemeLines
+if ($null -ne $headerFailure) {
+  Add-Failure 'cabecera' ('LEEME-PRIMERO.txt: ' + $headerFailure)
+}
+
+$newProjectPath = Join-Path $root 'scripts\nuevo-proyecto.ps1'
+$newProjectLines = @()
+if (Test-Path -LiteralPath $newProjectPath) {
+  $newProjectLines = @(Get-Content -LiteralPath $newProjectPath -Encoding UTF8 -ErrorAction SilentlyContinue)
+}
+$exclusionFailure = Test-ActiveCopyExclusions $newProjectLines
+if ($null -ne $exclusionFailure) {
+  Add-Failure 'exclusiones' ('scripts/nuevo-proyecto.ps1: ' + $exclusionFailure)
+}
+
 # Resumen por chequeo y detalle acumulado.
 Write-Host ''
 $checkLabels = @(
@@ -417,7 +531,10 @@ $checkLabels = @(
   [pscustomobject]@{ Kind = 'skills'; Label = 'Sincronia de skills' },
   [pscustomobject]@{ Kind = 'bom'; Label = 'Sin BOM' },
   [pscustomobject]@{ Kind = 'secretos'; Label = 'Sin secretos reales' },
-  [pscustomobject]@{ Kind = 'documentacion'; Label = 'Documentacion publica de scripts' }
+  [pscustomobject]@{ Kind = 'documentacion'; Label = 'Documentacion publica de scripts' },
+  [pscustomobject]@{ Kind = 'comandos-utiles'; Label = 'Comandos utiles identicos en AGENTS.md y CLAUDE.md' },
+  [pscustomobject]@{ Kind = 'cabecera'; Label = 'Cabecera Primeros 10 minutos antes del indice' },
+  [pscustomobject]@{ Kind = 'exclusiones'; Label = 'Exclusiones solo-Base en la copia' }
 )
 foreach ($check in $checkLabels) {
   $checkFailures = @($script:Failures | Where-Object { $_.Kind -eq $check.Kind })
