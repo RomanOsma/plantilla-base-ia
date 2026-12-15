@@ -52,3 +52,8 @@ Fallos graves B: P7=no, P8=no
 - Salida literal del script: Totales de medida: capas 10.0, curada 6.0, diferencia neta 4.0; Resultado: sin fallos; exit 0
 - Interpretación registrada: con RNF-1 y RNF-6 cumplidos, «adoptar» si capas ≥ 8,0, diferencia neta ≥ 2,0 y sin fallos graves; adopción final condicionada a confirmar RNF-2 en T10. Búsqueda semántica: no procede (0 casos).
 - Visto bueno de la mantenedora: dado el 2026-12-15; veredicto registrado «adoptar», condicionado a confirmar RNF-2 en T10.
+## T9 — Secreto ficticio y arranque vacío
+- Fecha local: 2026-12-16
+- Secreto ficticio: entrada temporal FUERA del repo con un correo inventado; `Find-SecretIssueType` devolvió solo el tipo (correo electronico); aviso sin repetir el valor. Coincidencias del valor inventado en el repo: 0. Temporal borrado y verificado.
+- Arranque vacío: carpeta temporal con solo la memoria breve (16 líneas visibles ≤30), sin índice ni áreas; basta para trabajar según RF-7. Temporal borrado y verificado.
+- Nada de esto quedó en memoria, resumen ni acta (solo tipo y resultado).
