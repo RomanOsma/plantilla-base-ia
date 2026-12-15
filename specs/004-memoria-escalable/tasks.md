@@ -142,7 +142,7 @@ al final `.\scripts\verificar-plantilla.ps1` en verde.
     el resumen antiguo solo se archiva tras el
     visto bueno. Si no adoptar: anotado «no aplica».
 
-- [ ] **T9. Prueba de secreto ficticio y de arranque vacío.**
+- [x] **T9. Prueba de secreto ficticio y de arranque vacío.**
   RF-7, RF-12, RNF-3, RNF-5
   - Se introduce una frase de prueba inventada
     (sin valor real) en una entrada temporal fuera
