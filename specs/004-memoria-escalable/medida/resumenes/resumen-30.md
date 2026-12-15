@@ -1,0 +1,30 @@
+- product-002 — Al abrir, se entra directo en tareas del día.; por qué: Lo primero es ver pendientes sin pasear por menús.
+- product-005 — En zona fría, cada caja se revisa dos veces.; por qué: El frío entumece las manos y aumenta los fallos al ir deprisa. La pareja técnica apoya esta revisión con lector de códigos, ver technical-005.
+- product-008 — Cada turno recibe avisos cortos si algo se desvía.; por qué: Avisar a tiempo permite corregir antes de cerrar el día.
+- product-010 — La salida muestra el código de caja en grande.; por qué: De un vistazo se confirma qué caja sale. El código nace en data-004 y aquí solo se muestra.
+- product-012 — Se puede buscar por pasillo y por estante.; por qué: Quien está junto a la pieza no siempre recuerda su nombre completo.
+- product-014 — El resumen del turno cabe en una página.; por qué: Una página se lee entera antes de entregar el turno a quien sigue.
+- technical-002 — Los cambios se guardan solos cada pocos segundos.; por qué: Un cierre brusco ya no borra el trabajo de media mañana.
+- technical-005 — El lector de códigos confirma cada caja en la zona fría.; por qué: Apoya la doble revisión de product-005: cada caja queda confirmada al pasar.
+- technical-007 — Sin conexión, las tareas quedan en cola.; por qué: El trabajo sigue en pasillos sin wifi y entra luego, en orden.
+- technical-009 — Cada noche se copia todo a un disco externo.; por qué: Si la app falla de día, se vuelve a la copia de la noche anterior.
+- technical-012 — La tableta muestra botones grandes para manos con guantes.; por qué: Con guantes gruesos un botón pequeño se pulsa mal y retrasa.
+- technical-014 — La actualización llega de noche y se aplica al abrir.; por qué: Nadie pierde minutos de turno esperando una descarga larga.
+- process-002 — Cada semana se repasa una zona del almacén.; por qué: En una semana se ven fallos aún fáciles de corregir sin gran esfuerzo.
+- process-003 — Al cerrar el turno, las notas se pasan en voz alta.; por qué: Quien sigue escucha lo pendiente. Antes de cerrar se comprueba el guardado, como avisa el error technical-003.
+- process-007 — Quien llega nuevo trabaja con pareja la primera semana.; por qué: Al lado de otra persona aprende rutinas y costumbres sin miedo a preguntar.
+- process-009 — Un conteo rápido se hace cada mañana.; por qué: Detecta huecos a diario sin cerrar el almacén durante horas.
+- process-012 — Las tareas pesadas rotan entre personas cada semana.; por qué: Así nadie carga siempre lo más duro y todos conocen cada labor.
+- process-014 — Cada semana se miran las etiquetas impresas.; por qué: Una impresión borrosa se detecta al instante, como en el error technical-010.
+- data-002 — Cada caja tiene un código único y permanente.; por qué: La misma caja se reconoce siempre, aunque cambie de sitio. En la salida se muestra grande, ver product-010.
+- data-004 — El código nace escrito en la caja grande.; por qué: Aunque falle la pantalla, el código se lee en la caja. Luego se muestra en product-010.
+- data-007 — Los lotes guardan su fecha de entrada.; por qué: Lo más antiguo sale primero y no queda olvidado al fondo.
+- data-010 — Una lista fija ordena los nombres de pieza.; por qué: La misma pieza no aparece con tres nombres distintos en los listados.
+- data-013 — Lo contado se guarda dos semanas en papel.; por qué: Da tiempo a revisar diferencias antes de tirar los papeles del conteo.
+- data-015 — Un aviso salta cuando queda poco de una pieza.; por qué: Se pide más antes de quedarse sin nada en plena preparación.
+- product-004 — Salir con cajas sin revisar mezcla lo bueno con lo que debe quedarse.; evitar: Pasar la lista de revisión antes de marcar una salida como lista.
+- product-009 — Poner juntas cajas de aspecto parecido mezcla dos tipos de pieza.; evitar: Separarlas con un hueco y una marca de color bien visible.
+- technical-003 — Cerrar la app puede perder notas aún sin pasar al turno siguiente.; evitar: Pasar antes las notas del turno en voz alta y comprobar el aviso de guardado, como pide process-003.
+- technical-010 — Una etiqueta borrosa se lee mal y envía la caja a un sitio dudoso.; evitar: Reimprimir al ver tinta corrida y avisar en el repaso semanal de process-014.
+- process-005 — No avisar una incidencia obliga al turno siguiente a descubrirla tarde.; evitar: Anotar la incidencia en el momento y repetirla en voz alta al cerrar.
+- process-011 — Mezclar devoluciones con salidas manda piezas devueltas otra vez fuera.; evitar: Usar la mesa aparte de product-017 y revisar antes de cargar.

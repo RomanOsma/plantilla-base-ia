@@ -1,0 +1,4 @@
+- product — specs/004-memoria-escalable/medida/corpus/areas/product.md
+- technical — specs/004-memoria-escalable/medida/corpus/areas/technical.md
+- process — specs/004-memoria-escalable/medida/corpus/areas/process.md
+- data — specs/004-memoria-escalable/medida/corpus/areas/data.md
