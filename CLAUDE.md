@@ -55,26 +55,31 @@
 
 ## SDD y harness (rutas de este proyecto)
 
-- Flujo SDD: `/sdd-spec` → `/sdd-clarify` → `/sdd-plan` →
-  `/sdd-tasks` → `/sdd-implement` → `/sdd-validate` →
-  `/sdd-status` (skill `sdd` en `.agents/skills/sdd`).
-  Una tarea cada vez: tests primero y en rojo, luego
-  código, tests en verde, marcar la tarea y parar.
-  `/feature` es para ideas pequeñas, en modo plan.
-- Agentes en `.opencode/agents/`: `coordinator` (primary;
-  con él hablas) delega en los subagentes `planner`,
-  `implementer` y `reviewer`. Pásales el contexto completo
-  en cada llamada: no ven esta conversación.
-- Skills en `.agents/skills/`: cárgalas cuando la tarea
+- Flujo SDD sin comandos: en Claude Code no existen
+  comandos `/sdd-*` ni el agente `coordinator` (viven en
+  `.opencode/`, solo OpenCode). Pide cada fase en texto
+  cargando la skill `sdd` según las peticiones de la sección 4
+  del manual (spec → clarify → plan → tasks → implement →
+  validate; estado y cambio en la misma forma) y para en cada
+  aprobación. Una tarea cada vez: tests primero y en rojo,
+  después código, tests en verde, marcar la tarea y parar.
+  `/feature` tampoco existe aquí: para una idea pequeña, pide
+  en texto solo el plan.
+- Agentes `.opencode/` (`coordinator`, `planner`,
+  `implementer`, `reviewer`): solo existen en OpenCode; en
+  Claude no los llames, usa las fases en texto de la sección
+  4 del manual.
+- Skills en `.claude/skills/`: cárgalas cuando la tarea
   encaje con su `description` (p. ej. `sdd` para el flujo
   y `local-dates` para fechas en hora local).
-- MCPs en `opencode.json`: `google-cloud` y
-  `chrome-devtools` en local; remotos `context7`,
-  `github`, `figma` y `supabase` declarados. GitHub usa
-  token por variable de entorno (`{env:...}`); Figma y
-  Supabase se conectan la primera vez con `/mcps` si piden
-  OAuth. Sin claves API en el archivo: siempre variables
-  de entorno.
+- MCPs en `.mcp.json` (Claude Code): `google-cloud` y
+  `chrome-devtools` en local con `cmd /c npx`, y `context7`
+  remoto, declarados; `github`, `figma` y `supabase` quedan
+  solo documentados en la sección 4 del manual (`github` con
+  el token en la variable de usuario de Windows, según su
+  guía; `figma` y `supabase` al conectarlos en este editor
+  cuando toque). Sin claves en los archivos: siempre
+  variables de entorno o conexión del editor.
 
 ## Límites y verificación
 

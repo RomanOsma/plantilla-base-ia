@@ -5,14 +5,17 @@ Esto es una carpeta "maestra". NO trabajes dentro de ella:
 es solo para copiarla cada vez que empieces un proyecto nuevo.
 
 Este archivo es el manual completo: si vuelves dentro de un
-mes sin acordarte de nada, lee esto entero (5 minutos) y lo
-tendrás todo de nuevo en la cabeza.
+mes sin acordarte de nada, léelo entero sin prisa y lo
+tendrás todo de nuevo en la cabeza. La lista «Primeros 10
+minutos» de abajo sí son unos 10 minutos guiados; el manual
+entero lleva más.
 
 Orientación: esta plantilla está orientada a Windows con
 PowerShell. Sus scripts (.ps1, robocopy) y sus pasos
 asumen Windows: no la esperes multiplataforma.
 
 Primeros 10 minutos (en orden):
+Ruta recomendada para empezar: OpenCode gratis con coordinator (lo demás es referencia).
 
 1) Abre esta carpeta en VS Code y, si quieres, una terminal
    (ventana para escribir comandos) dentro de ella.
@@ -30,18 +33,21 @@ Primeros 10 minutos (en orden):
 6) Puedes ignorar por ahora (no hace falta borrarlos): el
    changelog, las specs heredadas `specs/001-…` y
    `specs/002-…` (son historia de la plantilla; tu primera
-   spec va en el siguiente número libre, normalmente la
-   `003`) y el material solo-Base `ejemplo-mini/` y
+   spec va en el siguiente número libre de tu copia) y el
+   material solo-Base `ejemplo-mini/` y
    `docs/resumen-v1.2.6.md` (si copiaste la carpeta a mano,
    bórralos de tu copia; con el script de creación ni
    siquiera llegan). El script ya hizo tu primer commit.
 7) Corre la comprobación de arranque desde la raíz del
    proyecto:
    `powershell -ExecutionPolicy Bypass -File .\scripts\verificar-plantilla.ps1 -ProyectoNuevo`
-8) Tu primera spec: copia `specs/000-plantilla/` a
-   `specs/003-<tu-cosa>/` (siguiente número libre, sin
-   reutilizar los que ya trae la plantilla con historia) y
-   pide al agente tu primera tarea.
+8) Tu primera spec: siguiente número libre: mira las
+   carpetas que ya hay en `specs/` y no reutilices ninguna
+   (como foto de la Base actual, las historias heredadas
+   ocupan la `001` y la `002`, y esta misma spec ocupa la
+   `003` al publicarse; la `000` es el molde). Copia
+   `specs/000-plantilla/` a ese siguiente número libre con
+   tu nombre y pide al agente tu primera tarea.
 
 Palabras de esta lista, en una frase:
 - spec: la ficha corta de qué quieres construir y qué debe cumplir.
@@ -228,6 +234,8 @@ Para el editor y las herramientas:
     código). Los comandos integrados de OpenCode están en
     docs/comandos-opencode.md.
   Dos rutas de trabajo SDD (no las mezcles a mitad de tarea):
+  Para empezar, la ruta recomendada es OpenCode gratis con
+  coordinator; el resto es referencia.
   - Ruta de comandos: tú tecleas cada /sdd-* en orden y paras
     en cada aprobación. Cada comando corre con el agente
     integrado que le asigna su frontmatter: plan en spec,
@@ -248,6 +256,46 @@ Para el editor y las herramientas:
   entre tareas de una misma spec sí puedes cambiar, en esa
   frontera, dejando la tarea anterior marcada y el
   contexto al día.
+  En Claude Code (y en VS Code con Claude) no existen
+  comandos `/sdd-*` ni el agente `coordinator` —viven en
+  `.opencode/` y solo funcionan en OpenCode—. Pide en su
+  lugar cada fase en texto, así (la skill `sdd` se carga
+  sola cuando la tarea encaja, por su descripción en
+  `.claude/skills/`):
+  1. spec: «Usa la skill sdd. Lee `docs/constitution.md`,
+     `CLAUDE.md` y `MEMORY.md`. Pregúntame lo necesario y
+     redacta `specs/<siguiente número libre>-<nombre>/spec.md`
+     en borrador. Para y espera mi aprobación.»
+  2. clarify: «Usa la skill sdd como revisor QA. Revisa
+     `specs/<NNN-...>/spec.md` requisito por requisito y lista
+     solo problemas (ambigüedades, contradicciones, casos
+     límite o conflictos con la constitución); no resuelvas
+     nada. Para y enséñame la lista.»
+  3. plan: «Con la spec aprobada, usa la skill sdd. Lee la spec
+     y genera su `plan.md` (archivos, funciones puras,
+     pseudocódigo, decisiones con su alternativa descartada,
+     tests con el comando de «Comandos útiles» y qué RF cubre
+     cada parte). Para y espera mi aprobación.»
+  4. tasks: «Con el plan aprobado, usa la skill sdd y genera
+     `tasks.md`: tareas en orden, pocas y verificables, cada
+     una con sus RF y su «Hecho cuando». Para y espera mi
+     aprobación.»
+  5. implement: «Implementa solo la tarea <Tn> de
+     `specs/<NNN-...>/tasks.md`, con su plan delante: primero
+     el test o la comprobación en rojo y después el código, con
+     el comando de «Comandos útiles». Marca la tarea y para; no
+     sigas con la siguiente.»
+  6. validate: «Valida `specs/<NNN-...>/spec.md` requisito por
+     requisito: di qué test o comprobación cubre cada RF y su
+     resultado, ejecutando el comando de «Comandos útiles».
+     Termina con veredicto claro: ¿está cumplida?»
+  7. estado (variante): «Usa la skill sdd y dime, de
+     `specs/<NNN-...>/`, qué fase está hecha, cuál sigue y qué
+     falta aprobar.»
+  8. cambio (variante): «Quiero un cambio en
+     `specs/<NNN-...>/spec.md`: primero actualiza la spec
+     (nuevo RF y casos límite) y enséñame el diff; no toques
+     plan, tareas ni código hasta que lo apruebe.»
   - .agents/skills/ (con copia en .claude/skills/ para
     Claude Code) — habilidades que OpenCode carga cuando la
     tarea encaja: sdd (el flujo), local-dates (fechas sin
@@ -279,8 +327,13 @@ Para el editor y las herramientas:
   - specs/ — el flujo SDD explicado en su README: cada
     funcionalidad en su carpeta NNN-nombre/ con spec.md
     (qué y por qué), plan.md (cómo) y tasks.md (pasitos con
-    test primero). La carpeta 000-plantilla es el molde:
-    cópiala, renómbrala (001, 002...) y rellénala.
+    test primero). La carpeta 000-plantilla es el molde.
+    Empieza por el siguiente número libre: mira las
+    carpetas que ya hay en `specs/` y no reutilices ninguna (como foto de la
+    Base actual, las historias heredadas ocupan la `001`
+    y la `002`, y esta misma spec ocupa la `003` al
+    publicarse; la `000` es el molde): cópiala a ese
+    siguiente número libre con tu nombre y rellénala.
   MCP por editor (declarado = está en su config; solo doc.
   = se explica aquí pero no se declara en ese editor).
   OpenCode es el único editor donde los seis vienen

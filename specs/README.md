@@ -18,14 +18,25 @@ programar — tarea a tarea y con tests.
 
 ## Cómo crear una funcionalidad nueva
 
-1. Copia la carpeta `000-plantilla` y renómbrala en orden:
-   `001-nombre-corto`, `002-otra-cosa`...
-2. Rellena `spec.md` (con el agente `planner` o `/sdd-spec`).
-   Si falta información, pide aclaraciones (`/sdd-clarify`).
-3. Rellena `plan.md` (`/sdd-plan`) y `tasks.md` (`/sdd-tasks`).
-4. Implementa tarea a tarea (`/sdd-implement`) y valida
-   al final (`/sdd-validate`). Consulta el estado con
-   `/sdd-status` cuando lo necesites.
+1. Empieza por el siguiente número libre: mira las
+   carpetas que ya hay en `specs/` y no reutilices ninguna (como foto de la Base
+   actual, las historias heredadas ocupan la `001` y la
+   `002`, y esta misma spec ocupa la `003` al publicarse;
+   la `000` es el molde). Copia `000-plantilla` a ese
+   número libre con tu nombre.
+2. Rellena `spec.md`. En OpenCode, con el agente `planner`
+   o tecleando `/sdd-spec`; en Claude/VS Code, con la
+   petición de fase spec de la sección 4 del manual. Si
+   falta información, pide aclaraciones (en OpenCode,
+   `/sdd-clarify`; en Claude/VS Code, la petición
+   clarification de esa misma sección).
+3. Rellena `plan.md` y `tasks.md`. En OpenCode, `/sdd-plan`
+   y `/sdd-tasks`; en Claude/VS Code, las peticiones de
+   fase plan y tasks de la sección 4 del manual.
+4. Implementa tarea a tarea. En OpenCode, `/sdd-implement`
+   y `/sdd-validate`, y consulta el estado con
+   `/sdd-status`; en Claude/VS Code, las peticiones
+   implement, validate y estado de la sección 4 del manual.
 
 ## Reglas que rigen este flujo
 

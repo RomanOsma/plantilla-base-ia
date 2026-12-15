@@ -3,8 +3,13 @@
 Estado: borrador
 
 <!--
-Molde: copia esta carpeta, renómbrala (001, 002...) y sustituye
-el ejemplo por tu funcionalidad real. Conserva estos apartados
+Molde: siguiente número libre: mira las carpetas que ya hay
+en `specs/` y no reutilices ninguna (como foto de la Base
+actual, las historias heredadas ocupan la `001` y la `002`,
+y esta misma spec ocupa la `003` al publicarse; la `000`
+es el molde). Copia esta carpeta a ese número libre con
+tu nombre y sustituye el ejemplo por tu funcionalidad
+real. Conserva estos apartados
 en este orden: son los que pide la skill sdd. Los textos de
 ejemplo se borran al rellenar de verdad. La spec describe el
 QUÉ y el POR QUÉ. Nada de stack, arquitectura ni nombres de

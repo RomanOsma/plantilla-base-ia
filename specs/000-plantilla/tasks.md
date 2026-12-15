@@ -1,8 +1,13 @@
 # Tareas 000 — [Título corto de la funcionalidad]
 
 <!--
-Molde: copia esta carpeta, renómbrala (001, 002...) y
-sustituye el ejemplo por tus tareas EN ORDEN. Una tarea cada
+Molde: siguiente número libre: mira las carpetas que ya hay
+en `specs/` y no reutilices ninguna (como foto de la Base
+actual, las historias heredadas ocupan la `001` y la `002`,
+y esta misma spec ocupa la `003` al publicarse; la `000`
+es el molde). Copia esta carpeta a ese número libre con
+tu nombre y sustituye el ejemplo por tus tareas EN ORDEN.
+Una tarea cada
 vez (máximo 20-30 minutos): tests primero (en rojo), después
 el código, tests en verde, marcar la tarea y parar. Si salen
 más de 10 tareas, divide la spec en dos.

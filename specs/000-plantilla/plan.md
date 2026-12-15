@@ -1,7 +1,12 @@
 # Plan 000 — [Título corto de la funcionalidad]
 
-Spec: `specs/000-[nombre]/spec.md` (molde: copia la carpeta,
-renómbrala y sustituye el ejemplo por tu plan real).
+Spec: `specs/000-[nombre]/spec.md` (molde: siguiente número libre: mira las
+carpetas que ya hay en `specs/` y no
+reutilices ninguna —como foto de la Base actual, las
+historias heredadas ocupan la `001` y la `002`, y esta
+misma spec ocupa la `003` al publicarse; la `000` es el
+molde—; copia la carpeta a ese número libre con tu
+nombre y sustituye el ejemplo por tu plan real).
 
 <!--
 Debe contener, como mínimo: archivos y responsabilidades,
