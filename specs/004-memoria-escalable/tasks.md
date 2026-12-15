@@ -43,7 +43,7 @@ al final `.\scripts\verificar-plantilla.ps1` en verde.
     y el comprobador lo valida sin errores; tras
     congelar no se cambia nada del corpus.
 
-- [ ] **T3. Resúmenes construidos por el agente curador y congelados antes que preguntas.**
+- [x] **T3. Resúmenes construidos por el agente curador y congelados antes que preguntas.**
   RF-9, RF-11, RNF-6
   - Ejecuta T3 un **agente curador en sesión nueva**
     (contexto limpio; no el planner, que creó el
