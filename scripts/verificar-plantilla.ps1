@@ -330,6 +330,33 @@ function Test-PlaceholderLine {
   return $null
 }
 
+function Get-UsedTitleLine {
+  param([string[]]$Lines)
+  if ($null -eq $Lines -or $Lines.Length -eq 0) { return $null }
+  return $Lines[0].Trim()
+}
+
+function Test-InheritedTitle {
+  param([string[]]$Lines, [string]$Expected)
+  $usedTitle = Get-UsedTitleLine $Lines
+  if ($null -eq $usedTitle) { return $false }
+  return ($usedTitle -ceq $Expected)
+}
+
+function Test-DataIgnored {
+  param([string]$Root, [string[]]$GitignoreLines)
+  if ($null -eq $GitignoreLines) { return $false }
+  $hasActiveEntry = $false
+  foreach ($gitignoreLine in $GitignoreLines) {
+    if ($gitignoreLine.Trim() -ceq 'data/') { $hasActiveEntry = $true; break }
+  }
+  if (-not $hasActiveEntry) { return $false }
+  $dataPath = Join-Path $Root 'data'
+  if (-not (Test-Path -LiteralPath $dataPath)) { return $false }
+  $dataFiles = @([IO.Directory]::GetFiles($dataPath, '*', [IO.SearchOption]::AllDirectories))
+  return ($dataFiles.Count -gt 0)
+}
+
 # --- Programa principal ---
 
 if (-not [string]::IsNullOrEmpty($PSScriptRoot)) {
@@ -584,6 +611,31 @@ if ($ProyectoNuevo) {
         }
       }
     }
+  }
+  $constitutionTitle = '# Constituci' + [char]0xF3 + 'n ' + [char]0x2014 + ' [NOMBRE DEL PROYECTO]'
+  $constitutionLines = @()
+  $constitutionPath = Join-Path $root 'docs\constitution.md'
+  if (Test-Path -LiteralPath $constitutionPath) {
+    $constitutionLines = @(Get-Content -LiteralPath $constitutionPath -Encoding UTF8 -ErrorAction SilentlyContinue)
+  }
+  if (Test-InheritedTitle $constitutionLines $constitutionTitle) {
+    Add-Failure 'proyecto-nuevo' 'docs/constitution.md: titulo heredado sin rellenar'
+  }
+  $readmeTitle = '# Plantilla Base ' + [char]0x2014 + ' Programa con IA desde el primer d' + [char]0xED + 'a'
+  $readmeTitleLines = @()
+  if (Test-Path -LiteralPath $readmePath) {
+    $readmeTitleLines = @(Get-Content -LiteralPath $readmePath -Encoding UTF8 -ErrorAction SilentlyContinue)
+  }
+  if (Test-InheritedTitle $readmeTitleLines $readmeTitle) {
+    Add-Failure 'proyecto-nuevo' 'README.md: titulo heredado de Base sin rellenar'
+  }
+  $gitignoreLines = @()
+  $gitignorePath = Join-Path $root '.gitignore'
+  if (Test-Path -LiteralPath $gitignorePath) {
+    $gitignoreLines = @(Get-Content -LiteralPath $gitignorePath -Encoding UTF8 -ErrorAction SilentlyContinue)
+  }
+  if (Test-DataIgnored $root $gitignoreLines) {
+    Add-Failure 'proyecto-nuevo' 'data/: hay archivos que git ignoraria; quita o ajusta la entrada data/ de .gitignore si deben versionarse'
   }
 }
 
