@@ -266,7 +266,9 @@ function Test-DecisionEntry {
     if (Test-EmptyFieldValue $entry.PorQue) {
       [void]$problems.Add($label + ': una decision registrada necesita el campo Por que')
     }
-    if (Test-EmptyFieldValue $entry.Alternativa) {
+    # "(ninguna)" explicito vale si el origen no registra alternativa.
+    if ((Test-EmptyFieldValue $entry.Alternativa) -and
+        ([string]$entry.Alternativa).Trim() -ine '(ninguna)') {
       [void]$problems.Add($label + ': una decision registrada necesita el campo Alternativa descartada')
     }
   }
