@@ -129,7 +129,7 @@ al final `.\scripts\verificar-plantilla.ps1` en verde.
     transcrita, el veredicto calculado por el script
     y el visto bueno de la mantenedora.
 
-- [ ] **T8. Migración de la memoria real (condicional).**
+- [x] **T8. Migración de la memoria real (condicional).**
   RF-2, RF-5, RF-6, RF-8, RNF-4, RNF-6
   - Solo si T7 dice «adoptar»: inventario numerado
     apunte a apunte de `MEMORY.md`; la mantenedora
