@@ -37,7 +37,7 @@ Ruta recomendada para empezar: OpenCode gratis con coordinator (lo demás es ref
    material solo-Base `ejemplo-mini/` y
    `docs/resumen-v1.2.6.md` (si copiaste la carpeta a mano,
    bórralos de tu copia; con el script de creación ni
-   siquiera llegan). El script ya hizo tu primer commit.
+   siquiera llegan). El script ya hizo tu primer commit. Si un MCP sale en rojo al empezar, no bloquea: mira la nota de la sección 7.
 7) Corre la comprobación de arranque desde la raíz del
    proyecto:
    `powershell -ExecutionPolicy Bypass -File .\scripts\verificar-plantilla.ps1 -ProyectoNuevo`
@@ -463,10 +463,20 @@ Para las claves de cada proyecto:
   Store y tapa al Python real. Arreglo: quitar el alias en
   Configuración > Aplicaciones > Alias de ejecución de
   aplicaciones, o usar PowerShell (gcloud.ps1 del SDK).
-- Servidor MCP en rojo en el editor: suele ser JSON
-  inválido (coma de más) o que el editor no hereda el PATH:
-  abre el editor desde una terminal donde "node -v" y
-  "gcloud --version" funcionen.
+- MCP en rojo al empezar (puede no bloquear): primero
+  corre `.\scripts\comprobar-entorno.ps1` desde la raíz
+  del proyecto y mira qué falta instalar o conectar.
+  Node ≥18 hace falta también en proyectos que no son
+  JavaScript, porque `npx` —con el que se lanzan los MCP
+  locales— y las rutas `npm` que uses vienen con Node:
+  instálalo antes si falta. No bloquean empezar —puedes
+  seguir con tu proyecto y dejar el MCP para después—:
+  `google-cloud` si falta la CLI de Google Cloud o su
+  sesión (`gcloud auth login`), `chrome-devtools` si falta
+  Node, y `figma`/`supabase` hasta conectarlos la primera
+  vez (en OpenCode, con `/mcps`). Abre OpenCode y sigue
+  con tu primera spec; los MCP en rojo se arreglan
+  después, sin prisa.
 - "npm no se reconoce": falta Node.js o la terminal es
   antigua: instala Node LTS y abre una terminal NUEVA.
 - "opencode no se reconoce" en PowerShell: el CLI no está
