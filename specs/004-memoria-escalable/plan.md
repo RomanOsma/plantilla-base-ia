@@ -20,19 +20,19 @@ Medida (prueba, no se hereda a proyectos nuevos):
 | Archivo | Responsabilidad |
 |---|---|
 | `specs/004-memoria-escalable/medida/corpus/areas/*.md` | Corpus ficticio: detalle por área (mismo formato que la memoria real). |
-| `specs/004-memoria-escalable/medida/corpus/respuestas-esperadas.md` | Solo reviewer: respuesta esperada y apunte objetivo por pregunta. |
-| `specs/004-memoria-escalable/medida/corpus/MANIFEST.txt` | Hash SHA256 por archivo del corpus, ordenado por ruta. |
+| `specs/004-memoria-escalable/medida/corpus/respuestas-esperadas.md` | Creado por el planner en archivo separado, apartado de las sesiones: respuesta esperada y apunte objetivo por pregunta. No lo ve quien responde (implementer); lo consulta el reviewer solo al puntuar. |
+| `specs/004-memoria-escalable/medida/corpus/MANIFEST.txt` | Creado por el planner: hash SHA256 por archivo del corpus, ordenado por ruta. La congelación se acredita con el commit que introduce corpus y manifiesto. Corpus NEUTRO para ambas condiciones (información compacta y localizable + información repartida entre áreas). |
 | `specs/004-memoria-escalable/medida/resumenes/*.md` | Resumen curado (50) y resumen de capas (30) + índice (20). |
 | `specs/004-memoria-escalable/medida/resumenes/MANIFEST.txt` | Hash SHA256 de cada resumen, antes de las preguntas. |
-| `specs/004-memoria-escalable/medida/preguntas.md` | P1-P10 del reviewer, tras congelar resúmenes. |
-| `specs/004-memoria-escalable/medida/sesiones/enunciado.md` | Enunciado único, con hueco para el material permitido. |
+| `specs/004-memoria-escalable/medida/preguntas.md` | P1-P10 formuladas por el reviewer en texto y transcritas literalmente por el implementer, tras congelar resúmenes. |
+| `specs/004-memoria-escalable/medida/sesiones/enunciado.md` | Enunciado único fijado por mantenedora y reviewer, transcrito por el implementer, con hueco para el material permitido. |
 | `specs/004-memoria-escalable/medida/sesiones/curada/input/` | Solo el resumen curado (copia entregada a esa sesión). |
 | `specs/004-memoria-escalable/medida/sesiones/capas/input/` | Solo resumen 30 + índice + áreas (copia entregada). |
-| `specs/004-memoria-escalable/medida/sesiones/*/respuestas.md` | Respuestas tal cual, pasos y traza, por sesión. |
+| `specs/004-memoria-escalable/medida/sesiones/*/respuestas.md` | Responde el implementer (no el planner, autor del corpus) en dos sesiones nuevas, una por condición, mismo modelo y enunciado; solo lee su `input/`, sin ver respuestas esperadas. Respuestas tal cual, pasos y traza, por sesión. |
 | `specs/004-memoria-escalable/medida/actas/A.md` y `B.md` | Respuestas anonimizadas para puntuar a ciegas. |
-| `specs/004-memoria-escalable/medida/actas/puntuacion-A.md`, `puntuacion-B.md` | Puntuación y firma del reviewer, antes de desellar. |
-| `specs/004-memoria-escalable/medida/actas/correspondencia.md` | A/B y orden al azar; sellada con hash antes de puntuar. |
-| `specs/004-memoria-escalable/medida/acta-medida.md` | Hashes, fechas locales, tiempos, totales, veredicto y revisión. |
+| `specs/004-memoria-escalable/medida/actas/puntuacion-A.md`, `puntuacion-B.md` | Puntuación dictada por el reviewer en su respuesta de texto (nunca escribe archivos) y transcrita literalmente por el implementer, antes de desellar. |
+| `specs/004-memoria-escalable/medida/actas/correspondencia.md` | A/B y orden al azar; sellada con hash antes de puntuar, y ese hash queda en el acta. |
+| `specs/004-memoria-escalable/medida/acta-medida.md` | Transcripción literal del implementer de la puntuación y la clasificación dictadas por el reviewer, con hash del texto del reviewer y fecha local; además hashes, tiempos, totales, veredicto calculado por el script y visto bueno de la mantenedora. |
 | `specs/004-memoria-escalable/medida/tools/check-layered-memory.ps1` | Comprobador: funciones puras + lectura fina de archivos. |
 | `specs/004-memoria-escalable/medida/tools/examples/` | Memoria de ejemplo incorrecta (rojo) y corregida (verde) para probar el comprobador. |
 
@@ -226,19 +226,39 @@ Sin dependencias nuevas: solo PowerShell 5.1 y Git.
   por tema y enlaces; el resto es revisión humana.
 - **Corpus ≥60 a mano**: es la tarea larga; sin
   respuestas esperadas separadas no hay medida válida.
-- **Roles en la práctica**: si el reviewer no puede
-  escribir archivos, el coordinator transcribe su
-  dictado y el acta registra quién hizo qué (RF-11).
+- **Roles en la práctica**: el reviewer tiene
+  `edit: deny` y nunca escribe ningún archivo:
+  puntúa y dicta en su respuesta de texto, y el
+  implementer transcribe literal en el acta (con
+  hash del texto dictado y fecha local). El planner
+  crea el corpus y el `MANIFEST.txt` (congelación
+  acreditada por el commit que los introduce); el
+  implementer responde en T5 sin ver las respuestas
+  esperadas. El acta registra quién hizo qué (RF-11).
 
 ## Orden obligatorio
 
 1. Comprobador en verde (T1).
-2. Corpus congelado con hash (T2).
+2. Corpus NEUTRO creado por el planner y congelado
+   con `MANIFEST.txt` (SHA256 por archivo); la
+   congelación se acredita con el commit que los
+   introduce (T2).
 3. Resúmenes congelados con hash (T3). ¡Sin preguntas!
-4. Preguntas y enunciado (T4).
-5. Dos sesiones nuevas (T5).
-6. Anonimizar, sellar y puntuar a ciegas (T6).
-7. Desellar, clasificar fallos y veredicto (T7).
+4. Preguntas y enunciado: los formula el reviewer en
+   texto y los transcribe el implementer (T4).
+5. Dos sesiones nuevas del implementer, una por
+   condición, mismo modelo y enunciado, leyendo solo
+   su carpeta `input/` y sin ver respuestas
+   esperadas (T5).
+6. Anonimizar y sellar la correspondencia A/B antes
+   de puntuar (hash en el acta); el reviewer puntúa
+   a ciegas en su respuesta de texto y el implementer
+   transcribe literal, con hash de ese texto y fecha
+   local (T6).
+7. Desellar; el reviewer dicta la clasificación de
+   fallos y el implementer la transcribe literal; el
+   veredicto lo calcula el script de la medida y la
+   persona mantenedora revisa y da el visto bueno (T7).
 8. Solo si «adoptar»: migración real (T8).
 9. Prueba de secreto y de proyecto vacío (T9).
 10. Verificación final y cierre (T10).

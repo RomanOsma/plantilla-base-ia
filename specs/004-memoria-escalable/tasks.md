@@ -1,6 +1,7 @@
 # Tareas 004 — Memoria escalable en capas
 
 Spec aprobada: `specs/004-memoria-escalable/spec.md`.
+El reviewer nunca escribe: puntúa y dicta; el implementer transcribe literal en el acta.
 Orden fijo: la medida (T2-T7) va antes que la
 adopción (T8). `main` no se toca. Una tarea por vez:
 tests primero en rojo donde aplica, luego verde, y
@@ -24,14 +25,20 @@ al final `.\scripts\verificar-plantilla.ps1` en verde.
     exit es != 0 con motivos; contra el corregido
     es 0, y `verificar-plantilla.ps1` sigue en verde.
 
-- [ ] **T2. Corpus ficticio congelado (reviewer).**
+- [ ] **T2. Corpus ficticio congelado (planner).**
   RF-9, RF-10, RF-11
-  - Crea `medida/corpus/areas/*.md`: 4 áreas, ≥60
-    apuntes, ≥15 por área, ≥5 sustituidas, tipos
-    decisión/hecho/error. En archivo aparte guarda
-    respuestas esperadas y apunte objetivo. Congela
-    con `MANIFEST.txt` (SHA256 por archivo) y fecha
-    local en el acta. Nadie que responda lo ve.
+  - El planner crea en
+    `specs/004-memoria-escalable/medida/corpus/`:
+    `areas/*.md` (4 áreas, ≥60 apuntes, ≥15 por área,
+    ≥5 sustituidas, tipos decisión/hecho/error), el
+    archivo separado de respuestas esperadas y apunte
+    objetivo, y `MANIFEST.txt` con SHA256 por archivo.
+    El corpus debe ser NEUTRO: incluye tanto
+    información compacta y localizable como
+    información repartida entre áreas, para no
+    favorecer a ninguna condición. La congelación se
+    acredita con el commit que introduce el corpus y
+    el `MANIFEST.txt`. Nadie que responda lo ve.
   - Hecho cuando: el manifiesto cubre todo el corpus
     y el comprobador lo valida sin errores; tras
     congelar no se cambia nada del corpus.
@@ -48,21 +55,26 @@ al final `.\scripts\verificar-plantilla.ps1` en verde.
 
 - [ ] **T4. Preguntas P1-P10 y enunciado único.**
   RF-9, RF-11
-  - El reviewer formula P1-P10 sobre los objetivos
-    ya marcados en T2. Mantenedora y reviewer fijan
-    enunciado, 30 min por condición y máx. 3 pasos
-    por pregunta; queda escrito antes de responder.
+  - El reviewer formula P1-P10 en su respuesta de
+    texto sobre los objetivos ya marcados en T2; el
+    implementer lo transcribe literal. Mantenedora y
+    reviewer fijan el enunciado (30 min por condición
+    y máx. 3 pasos por pregunta); el implementer lo
+    transcribe literal antes de responder.
   - Hecho cuando: `preguntas.md` y
     `sesiones/enunciado.md` existen con hashes de
     T2-T3 anteriores a su creación, anotados en acta.
 
-- [ ] **T5. Dos sesiones nuevas, una por condición.**
+- [ ] **T5. Dos sesiones nuevas, una por condición (implementer).**
   RF-1, RF-3, RF-4, RF-9, RF-11, RNF-6
-  - Mismo tipo de agente, modelo y enunciado. Cada
-    sesión solo abre su carpeta `input/`: curada (su
-    resumen) o capas (resumen+índice+áreas bajo
-    demanda). Anota por pregunta: respuesta tal
-    cual, pasos usados y traza (id o línea).
+  - Responde el implementer (no el planner, que creó
+    el corpus) en dos sesiones nuevas, una por
+    condición, con el mismo modelo y enunciado. Cada
+    sesión solo puede leer su carpeta `input/`:
+    curada (su resumen) o capas (resumen+índice+áreas
+    bajo demanda); no ve las respuestas esperadas.
+    Anota por pregunta: respuesta tal cual, pasos
+    usados y traza (id o línea).
   - Hecho cuando: hay 10 respuestas por condición,
     sin fuentes externas ni respuesta esperada, y
     el acta muestra que no se vieron entre sí.
@@ -71,23 +83,34 @@ al final `.\scripts\verificar-plantilla.ps1` en verde.
   RF-9, RF-10, RF-11
   - La mantenedora anonimiza como A y B (orden al
     azar), normaliza trazas y sella la
-    correspondencia guardando su hash en el acta.
-    El reviewer puntúa 1 / 0,5 / 0 con la rúbrica,
-    marca fallos graves P7-P8 y firma A y B.
-  - Hecho cuando: ambas firmas son anteriores a
-    abrir la correspondencia y el hash coincide.
+    correspondencia antes de puntuar; su hash queda
+    en el acta. El reviewer puntúa 1 / 0,5 / 0 con la
+    rúbrica y marca fallos graves P7-P8 en su
+    respuesta de texto, sin escribir ningún archivo.
+    El implementer transcribe literalmente esa
+    puntuación en `acta-medida.md`, con un hash del
+    texto del reviewer y la fecha local.
+  - Hecho cuando: la puntuación transcrita en el
+    acta (con hash del texto del reviewer y fecha
+    local) es anterior a abrir la correspondencia y
+    ambos hashes coinciden.
 
 - [ ] **T7. Desellar, clasificar fallos y veredicto.**
   RF-10, RF-11
   - Se abre la correspondencia (hash comprobado).
-    El reviewer clasifica cada fallo de capas; solo
-    con ≥3 «no encontrar pese a existir» recomienda
-    evaluar búsqueda semántica en spec futura.
-    `Get-MeasureVerdict` calcula capas ≥8, neta ≥2,
-    sin graves y RNF-1/2/6. La mantenedora revisa.
+    El reviewer dicta en su respuesta de texto la
+    clasificación de cada fallo de capas; solo con
+    ≥3 «no encontrar pese a existir» recomienda
+    evaluar búsqueda semántica en spec futura. El
+    implementer transcribe literal esa clasificación
+    en `acta-medida.md`. El veredicto lo calcula el
+    script de la medida (`Get-MeasureVerdict`: capas
+    ≥8, neta ≥2, sin graves y RNF-1/2/6). La persona
+    mantenedora revisa el acta y da el visto bueno.
   - Hecho cuando: `acta-medida.md` trae ambos
-    totales, la diferencia neta, el veredicto
-    firmado y la revisión de la mantenedora.
+    totales, la diferencia neta, la clasificación
+    transcrita, el veredicto calculado por el script
+    y el visto bueno de la mantenedora.
 
 - [ ] **T8. Migración de la memoria real (condicional).**
   RF-2, RF-5, RF-6, RF-8, RNF-4, RNF-6
