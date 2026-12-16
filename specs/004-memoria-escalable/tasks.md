@@ -154,7 +154,7 @@ al final `.\scripts\verificar-plantilla.ps1` en verde.
     sin el valor, `git status` no muestra la frase
     y la memoria breve basta para trabajar (RF-7).
 
-- [ ] **T10. Verificación final y cierre.**
+- [x] **T10. Verificación final y cierre.**
   RF-1 a RF-12, RNF-1 a RNF-7
   - Sesión nueva: contar inicial (≤30+≤20, sin
     detalle). Lista de coste/servicios: cero.

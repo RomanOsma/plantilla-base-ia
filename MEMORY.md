@@ -6,7 +6,7 @@
 
 ## Estado actual
 
-- Rama experimental 004: memoria en capas adoptada según la medida (capas 10,0; curada 6,0), condicionada a confirmar RNF-2 en T10; `main` sigue en v1.2.8 publicada.
+- Rama experimental 004: memoria en capas adoptada según la medida (capas 10,0; curada 6,0); T10 cerrado (mediana 7 s; RNF-7 apto según reviewer). `main` sigue en v1.2.8 publicada.
 - Memoria vacía activa desde T8: el proyecto nuevo recibe `scripts/memoria-vacia.md` como su `MEMORY.md`, no esta.
 
 ## Decisiones
