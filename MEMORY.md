@@ -8,7 +8,6 @@
 
 - Rama experimental 004: memoria en capas adoptada según la medida (capas 10,0; curada 6,0), condicionada a confirmar RNF-2 en T10; `main` sigue en v1.2.8 publicada.
 - Memoria vacía activa desde T8: el proyecto nuevo recibe `scripts/memoria-vacia.md` como su `MEMORY.md`, no esta.
-- Spec 005 Browse T1+T2+T3 (solo lectura RF-2/3/6; línea base RF-5; aprobación RF-3/RF-4): Browse ya instalado por PowerShell y registrado 1 vez en OpenCode, Claude, VS Code, Gemini, Antigravity, Copilot y LM Studio; señal A sí, señal B pendiente en T4. T3 ⛔ resuelta por la usuaria: autorizados OpenCode, Claude Code y VS Code; excluidos Gemini CLI, Antigravity, Copilot y LM Studio (los 4 excluidos ya tenían 1 entrada Browse preexistente, no tocada en T3; en T5 manda «0 nuevas» en no autorizados). Respaldo fuera del repo en `%USERPROFILE%\.browse-backups\005-20261216-001506\` (7 copias byte a byte, hash SHA256 y legibilidad verificados, `baseline.txt` con solo nombres: Browse 1 por agente; Antigravity además `google-cloud`); `comprobar-entorno.ps1` verificado en T3. Siguiente: T4, ⛔ perfil habitual, extensión presente y permisos (no ejecutada).
 
 ## Decisiones
 
