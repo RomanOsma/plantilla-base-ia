@@ -57,3 +57,9 @@ Fallos graves B: P7=no, P8=no
 - Secreto ficticio: entrada temporal FUERA del repo con un correo inventado; `Find-SecretIssueType` devolvió solo el tipo (correo electronico); aviso sin repetir el valor. Coincidencias del valor inventado en el repo: 0. Temporal borrado y verificado.
 - Arranque vacío: carpeta temporal con solo la memoria breve (16 líneas visibles ≤30), sin índice ni áreas; basta para trabajar según RF-7. Temporal borrado y verificado.
 - Nada de esto quedó en memoria, resumen ni acta (solo tipo y resultado).
+
+## Nota de alcance privado (2026-12-16)
+- Browse MCP en Chrome y la conexión con LM Studio (modelo local) son configuración privada del perfil de la persona usuaria en este PC: no forman parte de la plantilla Base (`main`), ni de la rama experimental, ni deben incluirse en un proyecto nuevo genérico.
+- La carpeta `specs/005-instalar-browse-mcp/` es trabajo local de otra sesión y ningún commit de la spec 004 la incluye.
+- La línea de estado de la spec 005 que entró en MEMORY.md con el commit de migración a595ba1 se EXCLUIRÁ del historial experimental antes de cualquier push o promoción a `main` (decisión de la mantenedora, 2026-12-16). La rama experimental aún no se ha subido, así que esa limpieza es posible sin reescribir nada público.
+- Verificado el 2026-12-16: el `opencode.json` del repo no contiene browse, lmstudio ni localhost:1234.
