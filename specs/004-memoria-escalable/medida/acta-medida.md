@@ -63,3 +63,8 @@ Fallos graves B: P7=no, P8=no
 - La carpeta `specs/005-instalar-browse-mcp/` es trabajo local de otra sesión y ningún commit de la spec 004 la incluye.
 - La línea de estado de la spec 005 que entró en MEMORY.md con el commit de migración a595ba1 se EXCLUIRÁ del historial experimental antes de cualquier push o promoción a `main` (decisión de la mantenedora, 2026-12-16). La rama experimental aún no se ha subido, así que esa limpieza es posible sin reescribir nada público.
 - Verificado el 2026-12-16: el `opencode.json` del repo no contiene browse, lmstudio ni localhost:1234.
+
+## Decisión de tenencia (2026-12-16)
+- La plantilla básica se queda en `main` y la mejora de memoria se queda en la rama `experimental/memoria-escalable`: NO se promocionará la experimental a `main`. Quedan separadas a propósito.
+- Por tanto, la nota anterior de «excluir la línea 005 del historial antes de una promoción» queda sustituida por esta decisión: no habrá promoción ni push de la experimental como plantilla pública.
+- Cuando la spec 004 esté cerrada, se avisará y se creará un repositorio NUEVO y PRIVADO en GitHub para compartir con el compañero, generado desde la experimental mediante `scripts/nuevo-proyecto.ps1`. Ojo verificable: ese script copia casi todo el árbol, así que la generación se hará desde una copia limpia de la rama SIN la carpeta local `specs/005-instalar-browse-mcp/` en el árbol (comprobar que el primer commit del repo privado no la contiene); el MEMORY.md del proyecto nuevo nace además como plantilla vacía por el propio script.
