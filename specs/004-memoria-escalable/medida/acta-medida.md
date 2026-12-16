@@ -62,3 +62,9 @@ Fallos graves B: P7=no, P8=no
 - La plantilla básica se queda en `main` y la mejora de memoria se queda en la rama `experimental/memoria-escalable`: NO se promocionará la experimental a `main`. Quedan separadas a propósito.
 - Por tanto, la nota anterior de «excluir la línea 005 del historial antes de una promoción» queda sustituida por esta decisión: no habrá promoción ni push de la experimental como plantilla pública.
 - Cuando la spec 004 esté cerrada, se avisará y se creará un repositorio NUEVO y PRIVADO en GitHub para compartir con el compañero, generado desde la experimental mediante `scripts/nuevo-proyecto.ps1`; el MEMORY.md del proyecto nuevo nace además como plantilla vacía por el propio script.
+
+## Decisión actualizada de publicación (2026-12-16)
+- Sustituye a la nota anterior de «no push»: SÍ se subirá la rama `experimental/memoria-escalable` al origen cuando la spec 004 esté cerrada (T10 y validación final hechas).
+- Condiciones previas al push, en este orden: (1) T10 cerrada y validación RF por RF superada; (2) historial local de la rama limpio: la línea privada de estado que entró en el commit de migración a595ba1 debe desaparecer de TODOS los commits de la rama (hoy solo está ausente en los archivos actuales), verificando con búsqueda en el historial completo antes de subir; (3) `main` intacta, sin promocionar ni fusionar la experimental en main: la básica queda en main y la mejorada queda en la rama, separadas.
+- Se conserva un respaldo local de la rama antes de reescribir (rama local de backup, sin subir) hasta verificar el push.
+- El repo NUEVO y PRIVADO para el proyecto del compañero se sigue creando al terminar, generado desde la experimental ya limpia.
