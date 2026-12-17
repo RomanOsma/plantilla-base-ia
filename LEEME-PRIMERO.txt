@@ -653,6 +653,10 @@ Scripts de primera configuración (carpeta scripts/):
 - nuevo-proyecto.ps1: crea un proyecto nuevo desde esta
   plantilla (copia sin .git ni node_modules, git init y
   primer commit). Uso: -Destino D:\proyectos\mi-proyecto.
+- publicar-version.ps1: publica una versión en main
+  (valida rama y árbol limpio, añade la entrada al
+  CHANGELOG, crea el commit y la etiqueta, y muestra los
+  comandos git push manuales). Nunca hace push.
 - verificar-plantilla.ps1: comprueba la plantilla Base
   (sintaxis de scripts, JSON, frontmatter, sincronía de
   skills, BOM, secretos y que todos los scripts están en
