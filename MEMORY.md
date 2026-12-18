@@ -16,6 +16,8 @@
 - MCP locales con `cmd /c npx` en los tres editores y reparto declarado/documentado por editor (RF-9/RF-10): `npx` directo falla según el editor y token/OAuth no son portables como credencial de plantilla.
 - `publicar-version.ps1` (spec 006) valida antes de confirmar, revierte solo `CHANGELOG.md` con `git restore` si falla el commit y solo imprime los `git push`; su harness vive en `specs/006-publicar-version/tests/` y usa repos en `%TEMP%\opencode`.
 
+- Agents de `.claude/agents/` llevan `name: <nombre>` en el frontmatter para que Claude Code los detecte como subagentes (antes no aparecían al carecer de `name`).
+
 ## Errores a evitar
 
 - Los `.md` en UTF-8 sin BOM: con BOM (p. ej. `Set-Content -Encoding UTF8` en PowerShell 5.1) el frontmatter `---` deja de reconocerse y `/feature` y `/sdd-*` no aparecen en OpenCode.
