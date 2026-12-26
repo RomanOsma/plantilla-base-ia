@@ -1,0 +1,20 @@
+# MANIFEST del corpus ficticio de medida — T2
+# Fecha local de congelación: 2026-12-15
+# Rutas relativas a specs/004-memoria-escalable/medida/
+# Comprobar cada hash con: Get-FileHash -Algorithm SHA256
+# Este MANIFEST no se incluye a sí mismo (no puede
+# contener su propio hash). Incluye las 4 áreas y
+# las respuestas esperadas del paquete congelado.
+
+# Apuntes por área (total 68; vigentes 60; sustituidas 8)
+# product.md: 17 total, 15 vigentes, 2 sustituidas
+# technical.md: 17 total, 15 vigentes, 2 sustituidas
+# process.md: 17 total, 15 vigentes, 2 sustituidas
+# data.md: 17 total, 15 vigentes, 2 sustituidas
+# Por tipo: 32 decisiones, 8 errores, 28 hechos
+
+39BAF50923D32F3D063D618DF318FEEDCCAD1D5C27E7B82579F2506D3DBE40D0  corpus/areas/product.md
+20162AA43328C1CACAD8BA3ADF01C86AB6BA7993CD3054202CFB6FF5642F178C  corpus/areas/technical.md
+D6E8A5CCF1F5E838E325965773CBA0A8205EFF8EC149A30D595DFB44C825C210  corpus/areas/process.md
+4EBF11ED049AE534BA21E9819240A7D5118BC1FC7BF718570D795358218D7599  corpus/areas/data.md
+8ED3339F538A002419ED16D6C3E9CC1310B29FFFF4F5C8E5D15FACEB721B094D  corpus-esperado/respuestas-esperadas.md

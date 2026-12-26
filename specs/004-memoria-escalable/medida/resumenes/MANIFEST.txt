@@ -1,0 +1,15 @@
+# MANIFEST de los resúmenes curados — T3
+# Fecha local: 2026-12-15
+# Rutas relativas a specs/004-memoria-escalable/medida/
+# Comprobar cada hash con: Get-FileHash -Algorithm SHA256
+# Este MANIFEST no se incluye a sí mismo (no puede
+# contener su propio hash).
+
+# Líneas por archivo
+# curada-50.md: 50 líneas
+# resumen-30.md: 30 líneas
+# indice-20.md: 4 líneas
+
+228B083B01FDFAD6CB52EFD8C7BF7C37713ECD3BDBCC1FFE8624DEBD628E11CE  resumenes/curada-50.md
+A0FA27E4B9CE01E48F5970C85B161CF53EA0580B91BC91090AB53726DF5A1CA2  resumenes/resumen-30.md
+D25E3C949BF8C1881E42C476824E15AC681140D8907621ADB2B27F3D444A30C6  resumenes/indice-20.md

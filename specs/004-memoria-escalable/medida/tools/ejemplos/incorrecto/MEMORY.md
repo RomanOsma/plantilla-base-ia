@@ -1,0 +1,35 @@
+# Memoria de ejemplo incorrecto
+
+- Este resumen se pasa del límite de 30 líneas visibles a propósito.
+- Punto resumen 01: nota general sobre el proyecto.
+- Punto resumen 02: nota general sobre el equipo.
+- Punto resumen 03: contacto de prueba persona.prueba@example.com para avisos.
+- Punto resumen 04: nota general sobre las rutas.
+- Punto resumen 05: nota general sobre los plazos.
+- Punto resumen 06: nota general sobre el presupuesto.
+- Punto resumen 07: nota general sobre las pruebas.
+- Punto resumen 08: nota general sobre la documentación.
+- Punto resumen 09: nota general sobre las revisiones.
+- Punto resumen 10: nota general sobre el soporte.
+- Punto resumen 11: nota general sobre los permisos.
+- Punto resumen 12: nota general sobre las entregas.
+- Punto resumen 13: nota general sobre la calidad.
+- Punto resumen 14: nota general sobre el calendario.
+- Punto resumen 15: nota general sobre los riesgos.
+- Punto resumen 16: nota general sobre las compras.
+- Punto resumen 17: nota general sobre el diseño.
+- Punto resumen 18: nota general sobre los contenidos.
+- Punto resumen 19: nota general sobre la formación.
+- Punto resumen 20: nota general sobre el mantenimiento.
+- Punto resumen 21: nota general sobre las licencias.
+- Punto resumen 22: nota general sobre los archivos.
+- Punto resumen 23: nota general sobre las copias.
+- Punto resumen 24: nota general sobre el seguimiento.
+- Punto resumen 25: nota general sobre las reuniones.
+- Punto resumen 26: nota general sobre los informes.
+- Punto resumen 27: nota general sobre el archivo histórico.
+- Punto resumen 28: nota general sobre los accesos.
+- Punto resumen 29: nota general sobre el almacén.
+- Punto resumen 30: nota general sobre el inventario.
+- Punto resumen 31: nota general sobre el cierre.
+- Punto resumen 32: nota general sobre el resumen.

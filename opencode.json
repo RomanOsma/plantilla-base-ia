@@ -18,6 +18,25 @@
   "default_agent": "coordinator",
   // "model": "openrouter/anthropic/claude-sonnet-4.5",  // OpenRouter (tu clave)
   // "model": "google/gemini-2.5-flash",                 // Google AI Studio (gratis, con límites)
+  // --- Alternativas gratis OpenRouter (descomenta UNA) ---
+  // "model": "openrouter/openrouter/free",
+  // "model": "openrouter/meta/muse-ember-1.1:free",
+  // "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+  // "model": "openrouter/nvidia/nemotron-3-ultra-550b:free",
+  // "model": "openrouter/google/gemini-2.5-flash-lite",
+  // "model": "openrouter/z-ai/glm-5.3:free",
+  // --- Alternativas de pago recomendadas para 10$ ---
+  // > $5  | meta/muse-ember-1.1       | Equilibrio, 1M ctx, $0.07/$0.35
+  // "model": "openrouter/meta/muse-ember-1.1",
+  // $2–$5 | deepseek/deepseek-r1      | Razonamiento, $0.70/$2.50
+  // "model": "openrouter/deepseek/deepseek-r1",
+  // < $2  | qwen/qwen4-35b-a3b        | Muy barato, volumen alto
+  // "model": "openrouter/qwen/qwen4-35b-a3b",
+  // < $2  | deepseek/deepseek-v4.1-flash | Muy barato, volumen alto
+  // "model": "openrouter/deepseek/deepseek-v4.1-flash",
+  // < $2  | mistral/mistral-5-nano     | Ultra barato, velocidad
+  // "model": "openrouter/mistral/mistral-5-nano",
+  // $0    | openrouter/free            | Cupo 1000/día
   //
   // Y en cualquier sesión cambias al instante con:  /models
   "mcp": {
@@ -31,7 +50,7 @@
       "command": ["cmd", "/c", "npx", "-y", "chrome-devtools-mcp@1.16.0", "--no-usage-statistics"],
       "enabled": true
     },
-    // MCP remotos (del curso de MoureDev). NUNCA pongas claves reales
+    // MCP remotos. NUNCA pongas claves reales
     // aquí: GitHub lee su token de la variable
     // GITHUB_PERSONAL_ACCESS_TOKEN presente en el entorno del sistema
     // o de la sesión desde la que se lanza OpenCode (escribirlo solo

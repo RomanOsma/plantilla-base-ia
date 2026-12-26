@@ -1,7 +1,7 @@
 # dependencias
 /node_modules
 
-# next.js y otros builds (genéricos de la plantilla: quita o
+# next.js y otros builds (genÃ©ricos de la plantilla: quita o
 # ajusta en tu proyecto las entradas que no necesites)
 /.next/
 /out/
@@ -13,12 +13,12 @@
 .env.local
 .env*.local
 
-# configuración personal de Claude Code en este proyecto
+# configuraciÃ³n personal de Claude Code en este proyecto
 .claude/settings.local.json
 
-# datos locales de desarrollo (genérico de la plantilla: OJO,
+# datos locales de desarrollo (genÃ©rico de la plantilla: OJO,
 # si tu proyecto necesita versionar datos, quita o ajusta
-# esta entrada en tu copia o git los ignorará)
+# esta entrada en tu copia o git los ignorarÃ¡)
 data/
 
 # logs y sistema
