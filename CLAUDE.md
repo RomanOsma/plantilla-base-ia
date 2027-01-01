@@ -100,6 +100,8 @@
 
 - Comprobar la plantilla Base: `.\scripts\verificar-plantilla.ps1`
 - Mirar el entorno: `.\scripts\comprobar-entorno.ps1`
+- Radiografia de solo lectura (git, tests, servicios, disco): `.\scripts\doctor.ps1`
+- Cierre semanal (tests + foto git + copia en backups/): `.\scripts\cierre.ps1`
 - Tests de un proyecto JavaScript (ejemplo, si aplica): `node --test`
 
 ## Notas del proyecto

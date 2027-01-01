@@ -13,6 +13,18 @@ permissions:
     resource: "npm test*"
     effect: allow
   - action: shell
+    resource: "*python.exe -m unittest*"
+    effect: allow
+  - action: shell
+    resource: "*python.exe -m pytest*"
+    effect: allow
+  - action: shell
+    resource: "powershell *doctor.ps1*"
+    effect: allow
+  - action: shell
+    resource: "powershell *verificar-plantilla.ps1*"
+    effect: allow
+  - action: shell
     resource: "git diff*"
     effect: allow
   - action: shell

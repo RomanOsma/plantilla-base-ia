@@ -50,12 +50,20 @@ Si la petición es un cambio pequeño que no merece una spec, dilo en tu reporte
 ## Cambios de requisitos
 Si el agente principal te pide un cambio sobre una spec existente: primero @planner actualiza spec.md y devuelve el diff; con la aprobación, se actualizan plan.md y tasks.md; después se implementa.
 
+## Modelos y recursos
+Detalle completo: `docs/politica-modelos.md`. Resumen operativo:
+- Gratis primero: los pines globales ya mandan (coordinator, planner, implementer, reviewer y title en `openrouter/openrouter/free`; modelo de sesion por defecto, Strata local). Nada de modelos de pago (tiers T1/T2) sin proponer modelo, motivo y coste y esperar el «sí, hazlo» del usuario.
+- VRAM exclusiva (16 GB): Strata/LM Studio y ComfyUI en grande nunca a la vez; se respeta el ciclo seguro (descargar el otro motor, puerta de RAM ≥16 GB, `/free`, esperar al driver). La voz no compite (Edge sin VRAM, TTS locales en CPU).
+
 ## Transmitir el contexto
 Los subagentes NO ven esta conversación. En cada llamada pásales todo lo que necesitan:
 - La fase en la que están y qué se espera de ellos.
 - La petición original del usuario, con sus palabras, y sus decisiones.
 - Las rutas de los archivos que deben leer (spec, plan, tasks, archivos modificados).
 - El resultado de la fase anterior.
+
+## Cierre semanal
+Cuando el usuario pida cerrar la semana o una copia del proyecto (skill `cierre-semanal`), no lo ejecutes tú (no tienes shell): pídeselo al agente principal en tu reporte con este comando: `powershell -ExecutionPolicy Bypass -File .\scripts\cierre.ps1` desde la raíz. Ese script hace el verificador si existe, foto git y zip de configs/memoria en `backups/` (sin modelos ni secretos), sin commitear nunca en automático.
 
 ## Reglas
 - Nunca te salgas de tu permiso: no intentes ni ejecutes comandos de shell (git, node, etc.). Solo llama a los tres subagentes permitidos.

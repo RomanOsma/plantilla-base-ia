@@ -29,6 +29,8 @@ Cada persona usa **sus** claves: se conectan una sola vez a nivel global (`openc
 | Script | Qué hace |
 |---|---|
 | `comprobar-entorno.ps1` | Mira qué tienes instalado (Node, Git, VS Code, OpenCode…) y qué falta. No instala nada. |
+| `doctor.ps1` | Radiografía de solo lectura: git, tests detectados, servicios locales, Tailscale, herramientas y disco/modelos. En el workspace lista todos los proyectos; en un proyecto suelto, solo ese. |
+| `cierre.ps1` | Ritual de cierre semanal: corre los tests conocidos, hace foto git y guarda un zip de configs/memoria (sin modelos ni secretos) en `backups/`. Nunca commitea. |
 | `instalar-opencode.ps1` | Instala el comando `opencode` paso a paso, incluido el aviso de la terminal nueva. |
 | `pedir-clave.ps1` | Guarda una clave de tu proyecto en `.env.local` (oculta, sin borrar el resto). |
 | `nuevo-proyecto.ps1` | Crea un proyecto nuevo desde la plantilla (copia sin `.git` ni `node_modules`, `git init` y primer commit). |
@@ -64,7 +66,7 @@ Base/
 ├── docs/constitution.md    Principios del proyecto
 ├── docs/comandos-opencode.md  Chuleta de comandos de OpenCode
 ├── specs/                  Flujo SDD (README + 000-plantilla/)
-├── scripts/                comprobar-entorno, instalar-opencode, pedir-clave, nuevo-proyecto, publicar-version, verificar-plantilla
+├── scripts/                comprobar-entorno, doctor, instalar-opencode, pedir-clave, nuevo-proyecto, publicar-version, verificar-plantilla
 └── .env.example            Claves de tu proyecto (copiar a .env.local)
 ```
 

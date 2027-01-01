@@ -644,6 +644,13 @@ configurada una sola vez en tu carpeta de usuario.
 Scripts de primera configuración (carpeta scripts/):
 - comprobar-entorno.ps1: mira qué tienes instalado y qué
   falta. No instala nada: solo informa.
+- doctor.ps1: radiografía de solo lectura (git, tests,
+  servicios locales, Tailscale, disco y modelos). En el
+  workspace lista todos los proyectos; en un proyecto
+  suelto, solo ese. No toca nada.
+- cierre.ps1: ritual de cierre semanal (tests conocidos,
+  foto git y zip de configs/memoria en backups/, sin
+  modelos ni secretos). Nunca commitea solo.
 - instalar-opencode.ps1: instala el CLI de OpenCode paso
   a paso (incluye el truco del permiso de npm y el aviso
   de la terminal nueva). Al final sugiere conectar tus

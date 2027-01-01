@@ -43,12 +43,20 @@ Si la petición es un cambio pequeño que no merece una spec, sugiere usar /feat
 ## Cambios de requisitos
 Si el usuario pide un cambio sobre una spec existente: primero @planner actualiza spec.md y enseñas el diff; con la aprobación, se actualizan plan.md y tasks.md; después se implementa.
 
+## Modelos y recursos
+Detalle completo: `docs/politica-modelos.md`. Resumen operativo:
+- Gratis primero: los pines globales ya mandan (coordinator, planner, implementer, reviewer y title en `openrouter/openrouter/free`; modelo de sesion por defecto, Strata local). Nada de modelos de pago (tiers T1/T2) sin proponer modelo, motivo y coste y esperar el «sí, hazlo» del usuario.
+- VRAM exclusiva (16 GB): Strata/LM Studio y ComfyUI en grande nunca a la vez; se respeta el ciclo seguro (descargar el otro motor, puerta de RAM ≥16 GB, `/free`, esperar al driver). La voz no compite (Edge sin VRAM, TTS locales en CPU).
+
 ## Transmitir el contexto
 Los subagentes NO ven esta conversación. En cada llamada pásales todo lo que necesitan:
 - La fase en la que están y qué se espera de ellos.
 - La petición original del usuario, con sus palabras, y sus decisiones.
 - Las rutas de los archivos que deben leer (spec, plan, tasks, archivos modificados).
 - El resultado de la fase anterior.
+
+## Cierre semanal
+Cuando el usuario pida cerrar la semana o una copia del proyecto (skill `cierre-semanal`): ejecuta `powershell -ExecutionPolicy Bypass -File .\scripts\cierre.ps1` desde la raiz. Hace el verificador de plantilla si existe, foto git y zip de configs/memoria en `backups/` (sin modelos ni secretos). Resume tests, zip y pendientes. Nunca commitea ni empuja sin orden expresa del usuario.
 
 ## Reglas
 - Nunca te saltes una aprobación del usuario (spec, y plan con tareas).
